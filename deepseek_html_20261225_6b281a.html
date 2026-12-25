@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src * data:; connect-src 'self' https://api.coingecko.com https://api.allorigins.win https://api.rss2json.com https://api.alternative.me https://api.frankfurter.dev; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self';">
+<title>CryptoNepan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg2:#161b22;--card:rgba(22,27,34,.72);--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);--text:#e6edf3;--dim:#8b949e;--up:#22c55e;--down:#ef4444;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.15);--r:14px;--r-s:10px;--shadow:0 8px 32px rgba(0,0,0,.45);--gap:16px}
+[data-theme="light"]{--bg:#f6f8fa;--bg2:#fff;--card:#fff;--border:#d0d7de;--border2:#afb8c1;--text:#1f2328;--dim:#57606a;--shadow:0 8px 32px rgba(20,30,50,.1)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at top,var(--accent-soft),transparent 60%);pointer-events:none}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.up{color:var(--up)}.down{color:var(--down)}.neutral{color:var(--text)}.dim{color:var(--dim)}
+.hidden{display:none!important}
+
+/* Layout */
+header{position:sticky;top:0;z-index:30;background:rgba(13,17,23,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+[data-theme="light"] header{background:rgba(246,248,250,.9)}
+.h-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.03em;flex-shrink:0}
+.logo svg{width:28px;height:28px}
+.logo span{background:linear-gradient(135deg,var(--accent),#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:8px 12px;border-radius:9px;color:var(--dim);font-weight:500;font-size:13px;white-space:nowrap;transition:all .15s}
+nav a:hover{color:var(--text);background:var(--bg2)}
+nav a.active{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.icon-btn{background:transparent;border:1px solid var(--border2);color:var(--dim);width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;transition:all .15s}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.auth-btn{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;border:none;background:var(--accent);color:#fff;flex-shrink:0;transition:filter .15s}
+.auth-btn:hover{filter:brightness(1.1)}
+.auth-btn.ghost{background:transparent;border:1px solid var(--border2);color:var(--dim)}
+.auth-btn.ghost:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:1280px;margin:0 auto;padding:26px 20px 90px}
+
+/* Headings — единый стиль */
+.page-head{margin-bottom:22px}
+.page-head h1{font-size:28px;margin:0 0 6px;letter-spacing:-.04em;font-weight:800}
+.page-head p{margin:0;color:var(--dim);font-size:14px;max-width:680px}
+.section-title{font-size:18px;font-weight:700;margin:26px 0 14px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:var(--gap);transition:border-color .2s,transform .15s}
+.card:hover{border-color:var(--border2)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:var(--gap)}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;transition:all .2s;backdrop-filter:blur(10px)}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.stat-label{color:var(--dim);font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.stat-value{font-size:18px;font-weight:800}
+
+/* Banner */
+.banner{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--accent-soft);border-radius:var(--r);padding:24px;margin-bottom:var(--gap)}
+.banner h2{margin:0 0 12px;font-size:22px;letter-spacing:-.03em;font-weight:800}
+.banner .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.banner .stat{background:rgba(0,0,0,.2);border-radius:var(--r-s);padding:12px 14px}
+[data-theme="light"] .banner .stat{background:rgba(0,0,0,.04)}
+
+/* Coin rows */
+.coins-list{display:flex;flex-direction:column;gap:6px}
+.coin-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(90px,1fr) minmax(70px,.8fr) 110px;align-items:center;gap:12px;padding:12px 15px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;backdrop-filter:blur(10px)}
+.coin-row:hover{border-color:var(--accent);background:rgba(255,255,255,.03);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+[data-theme="light"] .coin-row:hover{background:#f6f8fa}
+.coin-info{display:flex;align-items:center;gap:11px;min-width:0}
+.coin-icon{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--border);overflow:hidden;font-size:11px;font-weight:700}
+.coin-icon img{width:100%;height:100%;object-fit:cover}
+.coin-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coin-symbol{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.coin-price{font-size:14px;font-weight:700;text-align:right}
+.coin-change{font-size:13px;font-weight:700;text-align:right}
+.coin-spark{display:flex;justify-content:flex-end;text-align:right;font-size:12px;color:var(--dim)}
+
+/* Card grid */
+.movers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--gap)}
+.coin-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .2s;backdrop-filter:blur(10px)}
+.coin-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.coin-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.coin-card-price{font-size:18px;font-weight:800;margin-bottom:4px}
+.coin-card-change{font-size:13px;font-weight:700}
+.coin-card-spark{margin-top:10px;height:40px}
+
+/* Back link */
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;margin-bottom:18px;transition:gap .15s}
+.back-link:hover{color:var(--text);gap:10px}
+
+/* Coin header */
+.coin-header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.coin-icon-lg{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--border);overflow:hidden;font-size:18px;font-weight:800}
+.coin-icon-lg img{width:100%;height:100%;object-fit:cover}
+.coin-header h1{margin:0;font-size:26px;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px;font-weight:800}
+.coin-header .sym{color:var(--dim);font-size:15px;font-weight:500;text-transform:uppercase}
+.coin-price-lg{font-size:24px;font-weight:800;margin-top:4px}
+.coin-price-lg .change{font-size:14px;font-weight:700;margin-left:10px}
+
+/* Period switch */
+.period-switch{display:inline-flex;gap:3px;background:var(--bg2);padding:4px;border-radius:11px;margin-bottom:14px}
+.period-switch button{background:transparent;border:none;color:var(--dim);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.period-switch button:hover{color:var(--text)}
+.period-switch button.active{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+
+/* Chart */
+.chart-wrap{position:relative;min-height:60px}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-tooltip{position:absolute;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:9px 12px;font-size:12px;pointer-events:none;min-width:130px;box-shadow:var(--shadow);z-index:2}
+.tt-price{font-weight:800;font-size:15px}
+.tt-date{color:var(--dim);margin-top:2px}
+
+/* Sparkline */
+svg.spark{display:block}
+.spark-cell{padding:4px 8px}
+.spark-cell svg{display:block}
+
+/* Forms */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-group small{display:block;color:var(--dim);font-size:12px;margin-top:4px}
+.input,select.input{width:100%;padding:11px 13px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--r-s);color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--accent)}
+.input::placeholder{color:var(--dim)}
+select.input{cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--r-s);padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.5;cursor:default;filter:none;transform:none}
+.btn-danger{background:var(--down);color:#fff}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+
+/* Table */
+.table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+table.tbl{width:100%;border-collapse:collapse;background:var(--card);font-size:13.5px}
+table.tbl th{text-align:left;padding:11px 14px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:700;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap;transition:color .15s,background .15s}
+table.tbl th:hover{color:var(--accent);background:var(--accent-soft)}
+table.tbl th.no-sort{cursor:default}
+table.tbl th.no-sort:hover{color:var(--dim);background:transparent}
+table.tbl td{padding:11px 14px;border-bottom:1px solid var(--border)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl tbody tr{transition:background .15s}
+table.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+[data-theme="light"] table.tbl tbody tr:hover{background:#f6f8fa}
+
+/* Toolbar */
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar .input{flex:1;min-width:200px}
+
+/* Filter chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:7px 15px;border-radius:999px;border:1.5px solid var(--border2);background:var(--card);color:var(--dim);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--text);border-color:var(--dim)}
+.chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+/* Toast */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-s);padding:12px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow);animation:toastIn .3s cubic-bezier(.16,1,.3,1);pointer-events:auto;max-width:340px}
+.toast.success{border-color:var(--up);color:var(--up)}
+.toast.error{border-color:var(--down);color:var(--down)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:28px;max-width:420px;width:100%;box-shadow:var(--shadow);max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 6px;font-size:20px;letter-spacing:-.03em;font-weight:800}
+.modal p.sub{color:var(--dim);font-size:13px;margin:0 0 18px}
+.modal .close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--dim);font-size:22px;cursor:pointer;line-height:1}
+.modal .close:hover{color:var(--text)}
+.modal-inner{position:relative}
+
+/* Loading / error / empty */
+.loading{text-align:center;color:var(--dim);padding:40px 20px;font-size:14px}
+.empty{text-align:center;color:var(--dim);padding:30px 20px;font-size:14px}
+.error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--down);padding:14px 18px;border-radius:var(--r-s);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.skeleton{height:60px;border-radius:var(--r);background:linear-gradient(90deg,var(--card) 25%,var(--border) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+.skeleton-card{height:180px;border-radius:var(--r);background:linear-gradient(90deg,var(--card) 25%,var(--border) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+.skeleton-line{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--card) 25%,var(--border) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;margin-bottom:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Stale data banner */
+.stale-banner{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.4);color:#fde68a;padding:10px 14px;border-radius:var(--r-s);font-size:12.5px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+[data-theme="light"] .stale-banner{color:#854d0e}
+
+/* Analysis */
+.analysis-verdict{text-align:center;padding:20px 16px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--border);margin-bottom:16px}
+.analysis-verdict .label{font-size:11px;color:var(--dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.analysis-verdict .value{font-size:22px;font-weight:800}
+.analysis-rationale{font-size:13px;color:var(--dim);line-height:1.6;margin-top:12px}
+.disclaimer{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.35);color:#fde68a;padding:12px 16px;border-radius:var(--r-s);font-size:12px;line-height:1.55;margin-top:16px}
+[data-theme="light"] .disclaimer{color:#854d0e}
+
+/* Wallet */
+.wallet-summary{display:grid;grid-template-columns:1fr 240px;gap:18px;margin-bottom:var(--gap)}
+@media(max-width:768px){.wallet-summary{grid-template-columns:1fr}}
+.doughnut-wrap{display:flex;align-items:center;justify-content:center;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+
+/* Exchange */
+.exchange-panels{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:16px}
+.exchange-panel{background:var(--bg2);border:1.5px solid var(--border2);border-radius:var(--r);padding:14px;transition:border-color .2s}
+.exchange-panel:focus-within{border-color:var(--accent)}
+.exchange-panel label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:8px}
+.exchange-panel input{width:100%;background:transparent;border:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;outline:none;padding:0}
+.exchange-panel select{width:100%;margin-top:8px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:13px;cursor:pointer;outline:none}
+.exchange-swap{background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.exchange-swap:hover{filter:brightness(1.1);transform:rotate(180deg)}
+.rate-line{text-align:center;font-size:14px;color:var(--dim);padding:8px 0}
+.rate-line strong{color:var(--text);font-weight:700;font-size:16px}
+@media(max-width:768px){.exchange-panels{grid-template-columns:1fr}.exchange-swap{margin:0 auto}}
+
+/* Quick pairs */
+.quick-pairs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.quick-pair{padding:6px 12px;border-radius:999px;border:1.5px solid var(--border2);background:transparent;color:var(--dim);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.quick-pair:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* News */
+.news-list{display:flex;flex-direction:column;gap:10px}
+.news-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:all .2s;display:block;backdrop-filter:blur(10px)}
+.news-item:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.news-meta{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:11.5px;color:var(--dim);font-weight:600}
+.news-source{color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.news-title{font-size:15.5px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.news-desc{font-size:13px;color:var(--dim);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.news-read{font-size:13px;color:var(--accent);font-weight:700}
+.news-read:hover{text-decoration:underline}
+
+/* Settings */
+.settings-group{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:var(--gap);backdrop-filter:blur(10px)}
+.settings-group h3{margin:0 0 16px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+.settings-row:last-child{border-bottom:none}
+.settings-row .label{font-size:13.5px;font-weight:600}
+.settings-row .desc{font-size:12px;color:var(--dim);margin-top:2px}
+.toggle{display:inline-flex;background:var(--bg2);border-radius:10px;padding:3px;gap:2px}
+.toggle button{padding:6px 12px;border-radius:7px;border:none;background:transparent;color:var(--dim);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.toggle button.active{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* Auth form */
+.auth-form .form-group{margin-bottom:12px}
+.auth-form .btn-primary{width:100%;padding:12px;font-size:14px}
+.auth-alt{text-align:center;margin-top:14px;font-size:13px;color:var(--dim)}
+.auth-alt a{color:var(--accent);cursor:pointer;font-weight:600}
+
+/* Profile */
+.profile-header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.avatar{width:70px;height:70px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%}
+.avatar-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0}
+.avatar-opt{width:44px;height:44px;border-radius:50%;background:var(--bg2);border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .15s}
+.avatar-opt:hover,.avatar-opt.selected{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Compact mode */
+body.compact .coin-row{padding:8px 12px}
+body.compact .stat-card{padding:12px 14px}
+body.compact main{padding:20px 16px 80px}
+body.compact .card{padding:14px}
+
+/* No animations */
+body.no-anim *{animation:none!important;transition:none!important}
+
+/* Responsive */
+@media(max-width:900px){.h-inner{gap:8px}}
+@media(max-width:768px){
+.h-inner{padding:10px 14px;gap:8px}
+.logo{font-size:15px}
+.logo svg{width:24px;height:24px}
+nav a{padding:6px 9px;font-size:12.5px}
+main{padding:18px 14px 70px}
+.page-head h1{font-size:22px}
+.coin-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info price" "info change";gap:3px 12px;padding:11px 13px}
+.coin-info{grid-area:info;align-self:center}
+.coin-price{grid-area:price;text-align:right}
+.coin-change{grid-area:change;text-align:right}
+.coin-spark{display:none}
+.banner h2{font-size:18px}
+.section-title{font-size:15px}
+.movers-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.avatar-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a class="logo" href="#/home">
+      <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="3"/><path d="M10 16a6 6 0 1 1 6 6v-3a3 3 0 1 0-3-3h3" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      <span>CryptoNepan</span>
+    </a>
+    <nav id="main-nav">
+      <a href="#/home" data-page="home">Главная</a>
+      <a href="#/coins" data-page="coins">Монеты</a>
+      <a href="#/trends" data-page="trends">Тренды</a>
+      <a href="#/analysis" data-page="analysis">Анализ</a>
+      <a href="#/news" data-page="news">Новости</a>
+      <a href="#/exchange" data-page="exchange">Обменник</a>
+      <a href="#/wallet" data-page="wallet">Кошелёк</a>
+      <a href="#/settings" data-page="settings">Настройки</a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" title="Тема">🌙</button>
+    <div id="auth-buttons"></div>
+  </div>
+</header>
+
+<main id="app"><div class="loading">Загрузка…</div></main>
+
+<div id="toasts"></div>
+<div id="modal-root"></div>
+
+<script>
+/* ==========================================================================
+   ЧАСТЬ 2: движок
+   Задачи: 2 (кэш + дедупликация + ретраи), 3 (fallback на кэш), 5 (соль)
+   ========================================================================== */
+
+/* ---------- i18n ---------- */
+const I18N = {
+  ru: {
+    nav:{home:'Главная',coins:'Монеты',trends:'Тренды',analysis:'Анализ',news:'Новости',exchange:'Обменник',wallet:'Кошелёк',settings:'Настройки',profile:'Профиль'},
+    common:{loading:'Загрузка…',error:'Ошибка',retry:'Повторить',empty:'Пусто',confirm:'Подтвердить',cancel:'Отмена',save:'Сохранить',close:'Закрыть',yes:'Да',no:'Нет',notFound:'Не найдено',read:'Читать →',back:'Назад',all:'Все',more:'Ещё',on:'Вкл',off:'Выкл'},
+    auth:{login:'Войти',register:'Регистрация',email:'Email',nickname:'Никнейм',password:'Пароль',password2:'Повторите пароль',logout:'Выйти',invalid_email:'Некорректный email',short_pass:'Пароль не короче 8 символов',pass_mismatch:'Пароли не совпадают',email_exists:'Аккаунт уже существует',user_not_found:'Пользователь не найден',wrong_pass:'Неверный пароль',login_title:'Вход в аккаунт',register_title:'Создать аккаунт',have_acc:'Уже есть аккаунт?',no_acc:'Нет аккаунта?',need_login:'Войдите, чтобы увидеть кошелёк',need_login_desc:'Регистрация бесплатна и занимает 10 секунд'},
+    home:{title:'Обзор крипторынка',sub:'Актуальные данные о монетах и трендах',market_cap:'Капитализация',volume_24h:'Объём 24ч',btc_dom:'Доля BTC',coins_count:'Монет',gainers:'Растут сейчас',losers:'Падают сейчас',top10:'Топ-10 монет',search:'Поиск монет…',latest_news:'Последние новости'},
+    coins:{title:'Каталог монет',sub:'Более 100 криптовалют с ценами и объёмами',search:'Поиск по названию или тикеру',only_grow:'Только растущие',only_fall:'Только падающие',rank:'#',name:'Название',price:'Цена',change_24h:'24ч',change_7d:'7д',volume:'Объём',market_cap:'Капитализация',open:'Открыть',chart7d:'График 7д'},
+    coin:{rank:'Ранг',add_fav:'В избранное',remove_fav:'Убрать из избранного',buy:'Купить (демо)',description:'Описание',stats:'Статистика',ath:'Максимум за всё время',ath_change:'Ниже ATH на',ath_low:'Минимум',supply:'В обороте',convert:'Конвертер',timeframes:{h1:'1ч',h24:'24ч',d7:'7д',d30:'30д',d90:'90д',y1:'1г',max:'Макс'}},
+    wallet:{title:'Кошелёк (демо)',sub:'Управление портфелем',balance:'Баланс',portfolio:'Портфель',allocation:'Распределение',transactions:'История транзакций',deposit:'Пополнить',withdraw:'Вывести',exchange:'Обменять',total:'Итого',change_24h:'Изменение за 24ч',type_deposit:'Пополнение',type_withdraw:'Вывод',type_exchange:'Обмен',no_txs:'Транзакций пока нет',amount:'Сумма'},
+    exchange:{title:'Обменник',sub:'Мгновенная конвертация крипты и фиата',you_give:'Отдаёте',you_get:'Получаете',rate:'Курс',exchange_btn:'Обменять',quick_pairs:'Быстрые пары',exchange_done:'Обмен выполнен',insufficient:'Недостаточно средств',chart7d:'Курс за 7 дней'},
+    trends:{title:'Тренды и движения',sub:'Что растёт, что падает и что ищут',trending_search:'Тренды поиска',growing:'Растут за 24ч',falling:'Падают за 24ч',volatile:'Самые волатильные',top_volume:'Топ по объёму',top_cap:'Топ по капитализации'},
+    analysis:{title:'Анализ монет',sub:'Автоматический упрощённый разбор',verdict_careful:'Осторожно',verdict_watch:'Присмотреться',verdict_neutral:'Нейтрально',verdict_interesting:'Интересно',disclaimer:'Не является инвестиционной рекомендацией. Анализ автоматический и упрощённый.',rationale:'Обоснование',change_24h:'Изм. 24ч',change_7d:'Изм. 7д',from_ath:'От ATH',volatility:'Волатильность',liquidity:'Ликвидность'},
+    news:{title:'Новости',sub:'Свежие материалы из открытых источников',source:'Источник',all_sources:'Все',loading:'Загрузка новостей…',failed:'Не удалось загрузить новости',failed_desc:'Проверьте подключение и попробуйте снова'},
+    settings:{title:'Настройки',sub:'Персонализация интерфейса',theme:'Тема',theme_desc:'Тёмная или светлая',lang:'Язык',lang_desc:'Язык интерфейса',currency:'Валюта',currency_desc:'Отображение цен',accent:'Акцентный цвет',accent_desc:'Цвет акцента',font_size:'Размер шрифта',font_size_desc:'Размер текста',animations:'Анимации',animations_desc:'Плавные переходы',notifications:'Уведомления',notifications_desc:'Всплывающие тосты',auto_refresh:'Автообновление',auto_refresh_desc:'Интервал обновления',page_size:'Монет на странице',page_size_desc:'Каталог',hide_low_cap:'Скрывать монеты ниже',hide_low_cap_desc:'Порог капитализации',compact:'Компактный режим',compact_desc:'Уменьшенные отступы',time_format:'Формат времени',time_format_desc:'12ч или 24ч',hide_zero:'Скрывать нулевые',hide_zero_desc:'В кошельке',reset:'Сброс настроек',reset_desc:'Вернуть стандартные',reset_confirm:'Сбросить все настройки?',saved:'Сохранено',full:'Полные',short:'Сокращённые',small:'Маленький',medium:'Средний',large:'Большой',format_12:'12ч',format_24:'24ч',accent_purple:'Фиолетовый',accent_cyan:'Бирюзовый',accent_blue:'Синий',accent_pink:'Розовый',accent_orange:'Оранжевый',accent_green:'Зелёный',off_:'Выкл',s30:'30 сек',s60:'1 мин',s300:'5 мин',no_hide:'Не скрывать',below100m:'Ниже 100M',below1b:'Ниже 1B'},
+    profile:{title:'Профиль',member_since:'Участник с',favorites:'Избранные монеты',avatar:'Аватар',choose_avatar:'Выберите аватар'}
+  },
+  en: {
+    nav:{home:'Home',coins:'Coins',trends:'Trends',analysis:'Analysis',news:'News',exchange:'Exchange',wallet:'Wallet',settings:'Settings',profile:'Profile'},
+    common:{loading:'Loading…',error:'Error',retry:'Retry',empty:'Empty',confirm:'Confirm',cancel:'Cancel',save:'Save',close:'Close',yes:'Yes',no:'No',notFound:'Not found',read:'Read →',back:'Back',all:'All',more:'More',on:'On',off:'Off'},
+    auth:{login:'Sign in',register:'Register',email:'Email',nickname:'Nickname',password:'Password',password2:'Repeat password',logout:'Sign out',invalid_email:'Invalid email',short_pass:'Password min 8 chars',pass_mismatch:'Passwords do not match',email_exists:'Account already exists',user_not_found:'User not found',wrong_pass:'Wrong password',login_title:'Sign in',register_title:'Create account',have_acc:'Already have an account?',no_acc:'No account?',need_login:'Sign in to view wallet',need_login_desc:'Free registration, takes 10 seconds'},
+    home:{title:'Crypto market overview',sub:'Live data on coins and trends',market_cap:'Market cap',volume_24h:'24h volume',btc_dom:'BTC dominance',coins_count:'Coins',gainers:'Top gainers',losers:'Top losers',top10:'Top-10 coins',search:'Search coins…',latest_news:'Latest news'},
+    coins:{title:'Coins catalogue',sub:'Over 100 cryptocurrencies with prices',search:'Search by name or ticker',only_grow:'Gainers only',only_fall:'Losers only',rank:'#',name:'Name',price:'Price',change_24h:'24h',change_7d:'7d',volume:'Volume',market_cap:'Market cap',open:'Open',chart7d:'7d chart'},
+    coin:{rank:'Rank',add_fav:'Add to favorites',remove_fav:'Remove from favorites',buy:'Buy (demo)',description:'Description',stats:'Stats',ath:'All-time high',ath_change:'Below ATH by',ath_low:'All-time low',supply:'Circulating supply',convert:'Converter',timeframes:{h1:'1h',h24:'24h',d7:'7d',d30:'30d',d90:'90d',y1:'1y',max:'Max'}},
+    wallet:{title:'Wallet (demo)',sub:'Portfolio management',balance:'Balance',portfolio:'Portfolio',allocation:'Allocation',transactions:'Transaction history',deposit:'Deposit',withdraw:'Withdraw',exchange:'Exchange',total:'Total',change_24h:'24h change',type_deposit:'Deposit',type_withdraw:'Withdraw',type_exchange:'Exchange',no_txs:'No transactions yet',amount:'Amount'},
+    exchange:{title:'Exchange',sub:'Instant conversion crypto & fiat',you_give:'You give',you_get:'You get',rate:'Rate',exchange_btn:'Exchange',quick_pairs:'Quick pairs',exchange_done:'Exchange done',insufficient:'Insufficient funds',chart7d:'7d rate'},
+    trends:{title:'Trends & movers',sub:'What grows, falls and is searched',trending_search:'Search trends',growing:'Top gainers',falling:'Top losers',volatile:'Most volatile',top_volume:'Top by volume',top_cap:'Top by market cap'},
+    analysis:{title:'Coin analysis',sub:'Automatic simplified review',verdict_careful:'Caution',verdict_watch:'Watch',verdict_neutral:'Neutral',verdict_interesting:'Interesting',disclaimer:'Not investment advice. Automatic simplified analysis.',rationale:'Rationale',change_24h:'24h chg',change_7d:'7d chg',from_ath:'From ATH',volatility:'Volatility',liquidity:'Liquidity'},
+    news:{title:'News',sub:'Fresh content from open sources',source:'Source',all_sources:'All',loading:'Loading news…',failed:'Failed to load news',failed_desc:'Check connection and try again'},
+    settings:{title:'Settings',sub:'UI personalization',theme:'Theme',theme_desc:'Dark or light',lang:'Language',lang_desc:'Interface language',currency:'Currency',currency_desc:'Price display',accent:'Accent color',accent_desc:'Accent color',font_size:'Font size',font_size_desc:'Text size',animations:'Animations',animations_desc:'Smooth transitions',notifications:'Notifications',notifications_desc:'Toast popups',auto_refresh:'Auto-refresh',auto_refresh_desc:'Refresh interval',page_size:'Coins per page',page_size_desc:'Catalogue',hide_low_cap:'Hide coins below',hide_low_cap_desc:'Market cap threshold',compact:'Compact mode',compact_desc:'Reduced spacing',time_format:'Time format',time_format_desc:'12h or 24h',hide_zero:'Hide zeros',hide_zero_desc:'In wallet',reset:'Reset settings',reset_desc:'Restore defaults',reset_confirm:'Reset all settings?',saved:'Saved',full:'Full',short:'Short',small:'Small',medium:'Medium',large:'Large',format_12:'12h',format_24:'24h',accent_purple:'Purple',accent_cyan:'Cyan',accent_blue:'Blue',accent_pink:'Pink',accent_orange:'Orange',accent_green:'Green',off_:'Off',s30:'30 sec',s60:'1 min',s300:'5 min',no_hide:'Do not hide',below100m:'Below 100M',below1b:'Below 1B'},
+    profile:{title:'Profile',member_since:'Member since',favorites:'Favorite coins',avatar:'Avatar',choose_avatar:'Choose avatar'}
+  },
+  es: {
+    nav:{home:'Inicio',coins:'Monedas',trends:'Tendencias',analysis:'Análisis',news:'Noticias',exchange:'Cambio',wallet:'Billetera',settings:'Ajustes',profile:'Perfil'},
+    common:{loading:'Cargando…',error:'Error',retry:'Reintentar',empty:'Vacío',confirm:'Confirmar',cancel:'Cancelar',save:'Guardar',close:'Cerrar',yes:'Sí',no:'No',notFound:'No encontrado',read:'Leer →',back:'Atrás',all:'Todos',more:'Más',on:'Act',off:'Des'},
+    auth:{login:'Entrar',register:'Registro',email:'Email',nickname:'Apodo',password:'Contraseña',password2:'Repite la contraseña',logout:'Salir',invalid_email:'Email inválido',short_pass:'Contraseña mínimo 8 caracteres',pass_mismatch:'Las contraseñas no coinciden',email_exists:'La cuenta ya existe',user_not_found:'Usuario no encontrado',wrong_pass:'Contraseña incorrecta',login_title:'Iniciar sesión',register_title:'Crear cuenta',have_acc:'¿Ya tienes cuenta?',no_acc:'¿Sin cuenta?',need_login:'Inicia sesión para ver la billetera',need_login_desc:'El registro es gratis, tarda 10 segundos'},
+    home:{title:'Resumen del mercado',sub:'Datos actuales sobre monedas',market_cap:'Capitalización',volume_24h:'Volumen 24h',btc_dom:'Dominio BTC',coins_count:'Monedas',gainers:'Suben ahora',losers:'Caen ahora',top10:'Top-10 monedas',search:'Buscar monedas…',latest_news:'Últimas noticias'},
+    coins:{title:'Catálogo de monedas',sub:'Más de 100 criptomonedas',search:'Buscar por nombre o ticker',only_grow:'Solo suben',only_fall:'Solo bajan',rank:'#',name:'Nombre',price:'Precio',change_24h:'24h',change_7d:'7d',volume:'Volumen',market_cap:'Cap.',open:'Abrir',chart7d:'Gráfico 7d'},
+    coin:{rank:'Rango',add_fav:'En favoritos',remove_fav:'Quitar',buy:'Comprar (demo)',description:'Descripción',stats:'Estadísticas',ath:'Máximo histórico',ath_change:'Por debajo de ATH',ath_low:'Mínimo',supply:'Suministro',convert:'Convertidor',timeframes:{h1:'1h',h24:'24h',d7:'7d',d30:'30d',d90:'90d',y1:'1a',max:'Max'}},
+    wallet:{title:'Billetera (demo)',sub:'Gestión de cartera',balance:'Saldo',portfolio:'Cartera',allocation:'Distribución',transactions:'Historial',deposit:'Depositar',withdraw:'Retirar',exchange:'Cambiar',total:'Total',change_24h:'Cambio 24h',type_deposit:'Depósito',type_withdraw:'Retiro',type_exchange:'Cambio',no_txs:'Sin transacciones',amount:'Cantidad'},
+    exchange:{title:'Cambio',sub:'Conversión instantánea',you_give:'Das',you_get:'Recibes',rate:'Tasa',exchange_btn:'Cambiar',quick_pairs:'Pares rápidos',exchange_done:'Cambio realizado',insufficient:'Fondos insuficientes',chart7d:'Tasa 7d'},
+    trends:{title:'Tendencias',sub:'Qué sube, baja y se busca',trending_search:'Búsquedas',growing:'Suben',falling:'Caen',volatile:'Más volátiles',top_volume:'Top volumen',top_cap:'Top capitalización'},
+    analysis:{title:'Análisis',sub:'Revisión automática',verdict_careful:'Precaución',verdict_watch:'Vigilar',verdict_neutral:'Neutral',verdict_interesting:'Interesante',disclaimer:'No es asesoramiento financiero. Análisis automático.',rationale:'Razonamiento',change_24h:'Cambio 24h',change_7d:'Cambio 7d',from_ath:'Desde ATH',volatility:'Volatilidad',liquidity:'Liquidez'},
+    news:{title:'Noticias',sub:'Contenido de fuentes abiertas',source:'Fuente',all_sources:'Todas',loading:'Cargando noticias…',failed:'No se pudieron cargar las noticias',failed_desc:'Verifica la conexión e inténtalo de nuevo'},
+    settings:{title:'Ajustes',sub:'Personalización',theme:'Tema',theme_desc:'Oscuro o claro',lang:'Idioma',lang_desc:'Idioma de la interfaz',currency:'Moneda',currency_desc:'Visualización',accent:'Color de acento',accent_desc:'Color de acento',font_size:'Tamaño de fuente',font_size_desc:'Tamaño del texto',animations:'Animaciones',animations_desc:'Transiciones suaves',notifications:'Notificaciones',notifications_desc:'Toasts',auto_refresh:'Auto-actualizar',auto_refresh_desc:'Intervalo',page_size:'Monedas por página',page_size_desc:'Catálogo',hide_low_cap:'Ocultar monedas por debajo',hide_low_cap_desc:'Umbral de capitalización',compact:'Modo compacto',compact_desc:'Espaciado reducido',time_format:'Formato de hora',time_format_desc:'12h o 24h',hide_zero:'Ocultar ceros',hide_zero_desc:'En billetera',reset:'Restablecer',reset_desc:'Valores por defecto',reset_confirm:'¿Restablecer ajustes?',saved:'Guardado',full:'Completo',short:'Corto',small:'Pequeño',medium:'Mediano',large:'Grande',format_12:'12h',format_24:'24h',accent_purple:'Púrpura',accent_cyan:'Cian',accent_blue:'Azul',accent_pink:'Rosa',accent_orange:'Naranja',accent_green:'Verde',off_:'Des',s30:'30 seg',s60:'1 min',s300:'5 min',no_hide:'No ocultar',below100m:'Bajo 100M',below1b:'Bajo 1B'},
+    profile:{title:'Perfil',member_since:'Miembro desde',favorites:'Monedas favoritas',avatar:'Avatar',choose_avatar:'Elige un avatar'}
+  },
+  de: {
+    nav:{home:'Start',coins:'Münzen',trends:'Trends',analysis:'Analyse',news:'News',exchange:'Wechsel',wallet:'Wallet',settings:'Einstellungen',profile:'Profil'},
+    common:{loading:'Lädt…',error:'Fehler',retry:'Erneut',empty:'Leer',confirm:'Bestätigen',cancel:'Abbrechen',save:'Speichern',close:'Schließen',yes:'Ja',no:'Nein',notFound:'Nicht gefunden',read:'Lesen →',back:'Zurück',all:'Alle',more:'Mehr',on:'An',off:'Aus'},
+    auth:{login:'Anmelden',register:'Registrieren',email:'Email',nickname:'Nickname',password:'Passwort',password2:'Passwort wiederholen',logout:'Abmelden',invalid_email:'Ungültige Email',short_pass:'Passwort min. 8 Zeichen',pass_mismatch:'Passwörter stimmen nicht überein',email_exists:'Konto existiert bereits',user_not_found:'Benutzer nicht gefunden',wrong_pass:'Falsches Passwort',login_title:'Anmelden',register_title:'Konto erstellen',have_acc:'Schon ein Konto?',no_acc:'Kein Konto?',need_login:'Melden Sie sich an',need_login_desc:'Kostenlose Registrierung, 10 Sekunden'},
+    home:{title:'Krypto-Marktübersicht',sub:'Aktuelle Daten zu Münzen und Trends',market_cap:'Marktkapitalisierung',volume_24h:'24h-Volumen',btc_dom:'BTC-Dominanz',coins_count:'Münzen',gainers:'Steigen jetzt',losers:'Fallen jetzt',top10:'Top-10 Münzen',search:'Münzen suchen…',latest_news:'Neueste News'},
+    coins:{title:'Münzkatalog',sub:'Über 100 Kryptowährungen',search:'Nach Name oder Ticker suchen',only_grow:'Nur steigende',only_fall:'Nur fallende',rank:'#',name:'Name',price:'Preis',change_24h:'24h',change_7d:'7d',volume:'Volumen',market_cap:'Marktkap.',open:'Öffnen',chart7d:'7d-Chart'},
+    coin:{rank:'Rang',add_fav:'Zu Favoriten',remove_fav:'Entfernen',buy:'Kaufen (Demo)',description:'Beschreibung',stats:'Statistiken',ath:'Allzeithoch',ath_change:'Unter ATH um',ath_low:'Allzeittief',supply:'Umlaufmenge',convert:'Konverter',timeframes:{h1:'1h',h24:'24h',d7:'7d',d30:'30d',d90:'90d',y1:'1J',max:'Max'}},
+    wallet:{title:'Wallet (Demo)',sub:'Portfolio-Verwaltung',balance:'Guthaben',portfolio:'Portfolio',allocation:'Verteilung',transactions:'Transaktionen',deposit:'Einzahlen',withdraw:'Abheben',exchange:'Tauschen',total:'Gesamt',change_24h:'24h-Änderung',type_deposit:'Einzahlung',type_withdraw:'Abhebung',type_exchange:'Tausch',no_txs:'Keine Transaktionen',amount:'Betrag'},
+    exchange:{title:'Wechsel',sub:'Sofortumrechnung',you_give:'Sie geben',you_get:'Sie erhalten',rate:'Kurs',exchange_btn:'Tauschen',quick_pairs:'Schnellpaare',exchange_done:'Tausch durchgeführt',insufficient:'Nicht genügend Guthaben',chart7d:'7-Tage-Kurs'},
+    trends:{title:'Trends & Bewegungen',sub:'Was steigt, fällt, gesucht wird',trending_search:'Suchtrends',growing:'Steigerer',falling:'Verlierer',volatile:'Volatilste',top_volume:'Top Volumen',top_cap:'Top Kapitalisierung'},
+    analysis:{title:'Münzanalyse',sub:'Automatische vereinfachte Analyse',verdict_careful:'Vorsicht',verdict_watch:'Beobachten',verdict_neutral:'Neutral',verdict_interesting:'Interessant',disclaimer:'Keine Anlageberatung. Automatische vereinfachte Analyse.',rationale:'Begründung',change_24h:'24h-Änd.',change_7d:'7d-Änd.',from_ath:'Von ATH',volatility:'Volatilität',liquidity:'Liquidität'},
+    news:{title:'News',sub:'Frisches aus offenen Quellen',source:'Quelle',all_sources:'Alle',loading:'News werden geladen…',failed:'News konnten nicht geladen werden',failed_desc:'Verbindung prüfen und erneut versuchen'},
+    settings:{title:'Einstellungen',sub:'Personalisierung',theme:'Design',theme_desc:'Dunkel oder hell',lang:'Sprache',lang_desc:'Oberflächensprache',currency:'Währung',currency_desc:'Preisanzeige',accent:'Akzentfarbe',accent_desc:'Akzentfarbe',font_size:'Schriftgröße',font_size_desc:'Textgröße',animations:'Animationen',animations_desc:'Sanfte Übergänge',notifications:'Benachrichtigungen',notifications_desc:'Toast-Popups',auto_refresh:'Auto-Aktualisierung',auto_refresh_desc:'Intervall',page_size:'Münzen pro Seite',page_size_desc:'Katalog',hide_low_cap:'Münzen ausblenden unter',hide_low_cap_desc:'Kapitalisierungsschwelle',compact:'Kompakter Modus',compact_desc:'Reduzierte Abstände',time_format:'Zeitformat',time_format_desc:'12h oder 24h',hide_zero:'Nullen ausblenden',hide_zero_desc:'Im Wallet',reset:'Zurücksetzen',reset_desc:'Standard wiederherstellen',reset_confirm:'Alle Einstellungen zurücksetzen?',saved:'Gespeichert',full:'Voll',short:'Kurz',small:'Klein',medium:'Mittel',large:'Groß',format_12:'12h',format_24:'24h',accent_purple:'Violett',accent_cyan:'Cyan',accent_blue:'Blau',accent_pink:'Rosa',accent_orange:'Orange',accent_green:'Grün',off_:'Aus',s30:'30 Sek',s60:'1 Min',s300:'5 Min',no_hide:'Nicht ausblenden',below100m:'Unter 100M',below1b:'Unter 1B'},
+    profile:{title:'Profil',member_since:'Mitglied seit',favorites:'Lieblingsmünzen',avatar:'Avatar',choose_avatar:'Avatar wählen'}
+  },
+  zh: {
+    nav:{home:'首页',coins:'币种',trends:'趋势',analysis:'分析',news:'新闻',exchange:'兑换',wallet:'钱包',settings:'设置',profile:'个人'},
+    common:{loading:'加载中…',error:'错误',retry:'重试',empty:'空',confirm:'确认',cancel:'取消',save:'保存',close:'关闭',yes:'是',no:'否',notFound:'未找到',read:'阅读 →',back:'返回',all:'全部',more:'更多',on:'开',off:'关'},
+    auth:{login:'登录',register:'注册',email:'邮箱',nickname:'昵称',password:'密码',password2:'确认密码',logout:'退出',invalid_email:'邮箱无效',short_pass:'密码至少8位',pass_mismatch:'密码不一致',email_exists:'账号已存在',user_not_found:'用户不存在',wrong_pass:'密码错误',login_title:'登录',register_title:'创建账户',have_acc:'已有账号？',no_acc:'没有账号？',need_login:'请登录查看钱包',need_login_desc:'免费注册，仅需10秒'},
+    home:{title:'加密货币市场概览',sub:'币种和趋势的实时数据',market_cap:'市值',volume_24h:'24h成交量',btc_dom:'BTC占比',coins_count:'币种数',gainers:'当前上涨',losers:'当前下跌',top10:'前10币种',search:'搜索币种…',latest_news:'最新新闻'},
+    coins:{title:'币种目录',sub:'100+种加密货币',search:'按名称或代码搜索',only_grow:'仅上涨',only_fall:'仅下跌',rank:'#',name:'名称',price:'价格',change_24h:'24h',change_7d:'7天',volume:'成交量',market_cap:'市值',open:'打开',chart7d:'7天图'},
+    coin:{rank:'排名',add_fav:'加收藏',remove_fav:'取消收藏',buy:'买入 (演示)',description:'描述',stats:'统计',ath:'历史最高',ath_change:'距ATH',ath_low:'最低',supply:'流通量',convert:'换算器',timeframes:{h1:'1时',h24:'24时',d7:'7天',d30:'30天',d90:'90天',y1:'1年',max:'最大'}},
+    wallet:{title:'钱包 (演示)',sub:'投资组合管理',balance:'余额',portfolio:'投资组合',allocation:'分布',transactions:'交易历史',deposit:'充值',withdraw:'提现',exchange:'兑换',total:'合计',change_24h:'24h变化',type_deposit:'充值',type_withdraw:'提现',type_exchange:'兑换',no_txs:'暂无交易',amount:'数量'},
+    exchange:{title:'兑换',sub:'加密与法币即时转换',you_give:'你给',you_get:'你得到',rate:'汇率',exchange_btn:'兑换',quick_pairs:'快捷对',exchange_done:'兑换完成',insufficient:'余额不足',chart7d:'7天汇率'},
+    trends:{title:'趋势与走势',sub:'涨跌与热搜',trending_search:'搜索趋势',growing:'涨幅榜',falling:'跌幅榜',volatile:'波动最大',top_volume:'成交榜',top_cap:'市值榜'},
+    analysis:{title:'币种分析',sub:'自动简化分析',verdict_careful:'谨慎',verdict_watch:'观察',verdict_neutral:'中性',verdict_interesting:'有趣',disclaimer:'非投资建议。自动简化分析。',rationale:'理由',change_24h:'24h变化',change_7d:'7天变化',from_ath:'距ATH',volatility:'波动率',liquidity:'流动性'},
+    news:{title:'新闻',sub:'来自公开来源',source:'来源',all_sources:'全部',loading:'加载新闻…',failed:'无法加载新闻',failed_desc:'检查连接后重试'},
+    settings:{title:'设置',sub:'界面个性化',theme:'主题',theme_desc:'深色或浅色',lang:'语言',lang_desc:'界面语言',currency:'货币',currency_desc:'价格显示',accent:'强调色',accent_desc:'强调色',font_size:'字体大小',font_size_desc:'文字大小',animations:'动画',animations_desc:'平滑过渡',notifications:'通知',notifications_desc:'提示弹窗',auto_refresh:'自动刷新',auto_refresh_desc:'刷新间隔',page_size:'每页币种数',page_size_desc:'目录',hide_low_cap:'隐藏低于此市值',hide_low_cap_desc:'市值阈值',compact:'紧凑模式',compact_desc:'减少间距',time_format:'时间格式',time_format_desc:'12或24小时',hide_zero:'隐藏零值',hide_zero_desc:'钱包内',reset:'重置设置',reset_desc:'恢复默认',reset_confirm:'重置所有设置？',saved:'已保存',full:'完整',short:'缩写',small:'小',medium:'中',large:'大',format_12:'12小时',format_24:'24小时',accent_purple:'紫',accent_cyan:'青',accent_blue:'蓝',accent_pink:'粉',accent_orange:'橙',accent_green:'绿',off_:'关',s30:'30秒',s60:'1分钟',s300:'5分钟',no_hide:'不隐藏',below100m:'低于100M',below1b:'低于1B'},
+    profile:{title:'个人',member_since:'注册于',favorites:'收藏币种',avatar:'头像',choose_avatar:'选择头像'}
+  }
+};
+const ACCENTS = {purple:'#7c3aed', cyan:'#22d3ee', blue:'#3b82f6', pink:'#ec4899', orange:'#f97316', green:'#22c55e'};
+
+/* ---------- Утилиты ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const escapeHtml = s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => (v==null||isNaN(v))?null:Number(v);
+
+const fmtBig = n => {
+  n = num(n); if (n==null) return '—';
+  const a = Math.abs(n);
+  if (a>=1e12) return (n/1e12).toFixed(2)+'T';
+  if (a>=1e9)  return (n/1e9).toFixed(2)+'B';
+  if (a>=1e6)  return (n/1e6).toFixed(2)+'M';
+  if (a>=1e3)  return (n/1e3).toFixed(2)+'K';
+  return n.toFixed(2);
+};
+
+const fmtPrice = (n,code='usd') => {
+  n = num(n); if (n==null) return '—';
+  const sym = {usd:'$',eur:'€',rub:'₽',gbp:'£',jpy:'¥',btc:'₿'}[code]||'';
+  let d = 2;
+  const a = Math.abs(n);
+  if (a<1) d=4; if (a<0.01) d=6; if (a<0.0001) d=8;
+  return sym + n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+};
+
+const fmtPct = p => { p=num(p); if (p==null) return '—'; return (p>0?'+':'')+p.toFixed(2)+'%'; };
+
+const fmtDate = ts => {
+  if (!ts) return '—';
+  const d = new Date(ts); if (isNaN(d)) return '—';
+  return d.toLocaleDateString(state.settings.lang==='zh'?'zh-CN':state.settings.lang,{day:'2-digit',month:'short',year:'numeric'});
+};
+
+const fmtDateTime = ts => {
+  if (!ts) return '—';
+  const d = new Date(ts); if (isNaN(d)) return '—';
+  const tf = state.settings.timeFormat===12?{hour:'2-digit',minute:'2-digit',hour12:true}:{hour:'2-digit',minute:'2-digit',hour12:false};
+  return d.toLocaleDateString()+' '+d.toLocaleTimeString('ru-RU',tf);
+};
+
+const debounce = (fn, ms) => {
+  let timer = null;
+  return function(...args){
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(()=>{ timer=null; fn.apply(this,args); }, ms);
+  };
+};
+
+/* ---------- State ---------- */
+const DEFAULT_SETTINGS = {
+  theme:'dark', lang:'ru', currency:'usd',
+  accent:'purple', fontSize:'medium', animations:true, notifications:true,
+  autoRefresh:60, pageSize:25, hideLowCap:0,
+  compact:false, timeFormat:24, hideZero:true
+};
+const state = { settings:{...DEFAULT_SETTINGS}, user:null, currencyRates:{usd:1} };
+const STORE = {
+  settings:'cryptonepan_settings', users:'cryptonepan_users',
+  session:'cryptonepan_session', wallet:email=>'cryptonepan_wallet_'+email,
+  news:'cn_news_cache', coinsCache:'cn_coins_cache_v1'
+};
+
+function loadSettings(){
+  try {
+    const raw = localStorage.getItem(STORE.settings);
+    if (raw) Object.assign(state.settings, JSON.parse(raw));
+  } catch(e){}
+  applySettings();
+}
+function saveSettings(){
+  try { localStorage.setItem(STORE.settings, JSON.stringify(state.settings)); } catch(e){}
+  applySettings();
+}
+function applySettings(){
+  const st = state.settings;
+  document.documentElement.setAttribute('data-theme', st.theme);
+  document.documentElement.style.setProperty('--accent', ACCENTS[st.accent]||ACCENTS.purple);
+  document.documentElement.style.setProperty('--accent-soft', (ACCENTS[st.accent]||ACCENTS.purple)+'26');
+  document.documentElement.style.fontSize = st.fontSize==='small'?'14px':st.fontSize==='large'?'16.5px':'15px';
+  document.body.classList.toggle('compact', !!st.compact);
+  document.body.classList.toggle('no-anim', !st.animations);
+}
+
+/* ---------- i18n ---------- */
+function t(path){
+  const lang = state.settings.lang || 'ru';
+  const parts = path.split('.');
+  let cur = I18N[lang]||I18N.ru;
+  for (const p of parts){ if (!cur) break; cur = cur[p]; }
+  if (cur) return cur;
+  cur = I18N.ru;
+  for (const p of parts){ if (!cur) break; cur = cur[p]; }
+  return cur || path;
+}
+
+/* ---------- Toast ---------- */
+function toast(msg, type='success'){
+  if (!state.settings.notifications) return;
+  const el = document.createElement('div');
+  el.className = 'toast '+type;
+  el.textContent = msg;
+  const root = $('#toasts'); if (!root) return;
+  root.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(20px)'; setTimeout(()=>el.remove(), 300); }, 3000);
+}
+
+/* ---------- Modal ---------- */
+function openModal(html){
+  const root = $('#modal-root'); if (!root) return;
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal"><div class="modal-inner"><button class="close" id="modal-close">×</button>'+html+'</div></div></div>';
+  $('#modal-close')?.addEventListener('click', closeModal);
+  root.querySelector('.modal-backdrop').addEventListener('click', e=>{ if (e.target.classList.contains('modal-backdrop')) closeModal(); });
+}
+function closeModal(){ $('#modal-root').innerHTML = ''; }
+
+/* ---------- Крипто (SHA-256 + соль) — ЗАДАЧА 5 ---------- */
+function bufToHex(buf){
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function genSalt(){
+  const arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return bufToHex(arr.buffer);
+}
+async function sha256Hex(str){
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return bufToHex(hash);
+}
+// Новая схема: SHA-256(соль + email + password)
+async function hashWithSalt(salt, email, password){
+  return sha256Hex(salt + email + password);
+}
+// Старая схема (для миграции): SHA-256(email + '|' + password)
+async function hashLegacy(email, password){
+  return sha256Hex(email + '|' + password);
+}
+
+/* ---------- Users / Auth ---------- */
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(STORE.users)||'{}'); }
+  catch(e){ return {}; }
+}
+function setUsers(u){ try { localStorage.setItem(STORE.users, JSON.stringify(u)); } catch(e){} }
+function getSession(){
+  try { return JSON.parse(localStorage.getItem(STORE.session)||'null'); }
+  catch(e){ return null; }
+}
+function setSession(s){
+  if (s) localStorage.setItem(STORE.session, JSON.stringify(s));
+  else localStorage.removeItem(STORE.session);
+}
+function isLoggedIn(){ return !!getSession()?.email; }
+function currentUser(){
+  const s = getSession(); if (!s) return null;
+  return getUsers()[s.email] || null;
+}
+
+async function authRegister(email, nickname, password, password2){
+  email = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error(t('auth.invalid_email'));
+  if (password.length < 8) throw new Error(t('auth.short_pass'));
+  if (password !== password2) throw new Error(t('auth.pass_mismatch'));
+  const users = getUsers();
+  if (users[email]) throw new Error(t('auth.email_exists'));
+  const salt = genSalt();
+  const passHash = await hashWithSalt(salt, email, password);
+  users[email] = {
+    email, nickname: nickname.trim()||email.split('@')[0],
+    salt, passHash, avatar: '🦊', createdAt: Date.now(), favorites: []
+  };
+  setUsers(users);
+  setSession({ email, token: passHash.slice(0,16), at: Date.now() });
+  state.user = users[email];
+  createWallet(email);
+  return users[email];
+}
+
+async function authLogin(email, password){
+  email = email.trim().toLowerCase();
+  const users = getUsers();
+  const u = users[email];
+  if (!u) throw new Error(t('auth.user_not_found'));
+  // Новая схема — с солью
+  if (u.salt && u.passHash){
+    const hash = await hashWithSalt(u.salt, email, password);
+    if (hash !== u.passHash) throw new Error(t('auth.wrong_pass'));
+  } else if (u.passHash){
+    // Старая схема без соли — миграция
+    const legacy = await hashLegacy(email, password);
+    if (legacy !== u.passHash) throw new Error(t('auth.wrong_pass'));
+    // Пересчитываем с солью и сохраняем
+    u.salt = genSalt();
+    u.passHash = await hashWithSalt(u.salt, email, password);
+    users[email] = u;
+    setUsers(users);
+  } else {
+    throw new Error(t('auth.wrong_pass'));
+  }
+  setSession({ email, token: u.passHash.slice(0,16), at: Date.now() });
+  state.user = u;
+  return u;
+}
+
+function authLogout(){
+  setSession(null);
+  state.user = null;
+  toast(t('auth.logout'));
+  location.hash = '#/home';
+}
+
+/* ---------- Wallet (демо) ---------- */
+function getWallet(email){
+  try { return JSON.parse(localStorage.getItem(STORE.wallet(email))||'null'); }
+  catch(e){ return null; }
+}
+function saveWallet(email, w){
+  try { localStorage.setItem(STORE.wallet(email), JSON.stringify(w)); } catch(e){}
+}
+function createWallet(email){
+  if (getWallet(email)) return;
+  const w = {
+    balances: { usd: 10000, btc: 0.5, eth: 5 },
+    txs: [{ id:'tx_'+Date.now(), type:'deposit', symbol:'USD', amount:10000, price:1, at:Date.now() }],
+    createdAt: Date.now()
+  };
+  saveWallet(email, w);
+}
+function walletOp(type, symbol, amount, price){
+  const email = getSession()?.email;
+  if (!email) return null;
+  const w = getWallet(email); if (!w) return null;
+  const k = symbol.toLowerCase();
+  const cur = w.balances[k] || 0;
+  if (type==='withdraw' && amount > cur) throw new Error(t('exchange.insufficient'));
+  w.balances[k] = type==='withdraw' ? cur-amount : cur+amount;
+  w.txs.unshift({ id:'tx_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), type, symbol:symbol.toUpperCase(), amount, price, at:Date.now() });
+  saveWallet(email, w);
+  return w;
+}
+
+/* ---------- API с кэшем, дедупликацией, ретраями, fallback — ЗАДАЧА 2 и 3 ---------- */
+const CG = 'https://api.coingecko.com/api/v3';
+const CACHE_TTL = 60 * 1000;
+const memCache = new Map();
+const inflight = new Map();  // url -> Promise (дедупликация)
+const STALE_OK = 24*60*60*1000;  // 24 часа — «устаревшие» данные
+
+function lsGet(key){
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    return obj;
+  } catch(e){ return null; }
+}
+function lsSet(key, data){
+  try { localStorage.setItem(key, JSON.stringify({t:Date.now(), data})); } catch(e){}
+}
+
+function withTimeout(promise, ms){
+  return new Promise((resolve, reject)=>{
+    const t = setTimeout(()=>reject(new Error('timeout')), ms);
+    promise.then(v=>{clearTimeout(t);resolve(v);}, e=>{clearTimeout(t);reject(e);});
+  });
+}
+
+async function fetchWithRetries(url){
+  const delays = [400, 800, 1200];
+  let lastErr;
+  for (let i=0; i<=delays.length; i++){
+    try {
+      const res = await withTimeout(fetch(url), 12000);
+      if (!res.ok) throw new Error('HTTP '+res.status);
+      return await res.json();
+    } catch(e){
+      lastErr = e;
+      if (i < delays.length) await new Promise(r=>setTimeout(r, delays[i]));
+    }
+  }
+  throw lastErr || new Error('fetch failed');
+}
+
+async function cgFetch(path){
+  const url = CG + path;
+  // 1. Память (свежий)
+  const mem = memCache.get(url);
+  if (mem && Date.now() - mem.t < CACHE_TTL) return mem.data;
+  // 2. localStorage (свежий)
+  const lsKey = 'cn_cg_'+url;
+  const ls = lsGet(lsKey);
+  if (ls && Date.now() - ls.t < CACHE_TTL) {
+    memCache.set(url, {t:ls.t, data:ls.data});
+    return ls.data;
+  }
+  // 3. Дедупликация — если уже грузится
+  if (inflight.has(url)) return inflight.get(url);
+
+  const p = (async ()=>{
+    try {
+      // Прямой запрос с ретраями
+      const data = await fetchWithRetries(url);
+      memCache.set(url, {t:Date.now(), data});
+      lsSet(lsKey, data);
+      return data;
+    } catch(e1){
+      // Fallback через allorigins
+      try {
+        const proxyUrl = 'https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+        const res = await withTimeout(fetch(proxyUrl), 12000);
+        if (!res.ok) throw new Error('HTTP '+res.status);
+        const data = await res.json();
+        memCache.set(url, {t:Date.now(), data});
+        lsSet(lsKey, data);
+        return data;
+      } catch(e2){
+        // Возвращаем устаревшие данные, если есть
+        if (ls && Date.now() - ls.t < STALE_OK){
+          ls.__stale = true;
+          memCache.set(url, {t:ls.t, data:ls.data, stale:true});
+          return ls.data;
+        }
+        // Возвращаем то, что есть в памяти (тоже устаревшее)
+        if (mem){
+          mem.stale = true;
+          return mem.data;
+        }
+        throw e2;
+      }
+    } finally {
+      inflight.delete(url);
+    }
+  })();
+
+  inflight.set(url, p);
+  return p;
+}
+
+/* ---------- Флаг «устаревшие данные» ---------- */
+function isStale(urlPath){
+  const url = CG + urlPath;
+  const mem = memCache.get(url);
+  if (!mem) return false;
+  return !!mem.stale || (Date.now() - mem.t > CACHE_TTL*10);
+}
+
+/* ---------- Роутер ---------- */
+const ROUTES = {
+  'home':       { page:'home',      nav:'home' },
+  'coins':      { page:'coins',     nav:'coins' },
+  'coin':       { page:'coin',      nav:'coins' },
+  'trends':     { page:'trends',    nav:'trends' },
+  'analysis':   { page:'analysis',  nav:'analysis' },
+  'news':       { page:'news',      nav:'news' },
+  'exchange':   { page:'exchange',  nav:'exchange' },
+  'wallet':     { page:'wallet',    nav:'wallet' },
+  'settings':   { page:'settings',  nav:'settings' },
+  'profile':    { page:'profile',   nav:null }
+};
+let currentAutoTimer = null;
+let currentPage = null;
+
+function parseHash(){
+  const h = location.hash.slice(1) || '/home';
+  const parts = h.split('/').filter(Boolean);
+  if (!parts.length) return { page:'home', params:[] };
+  return { page: parts[0], params: parts.slice(1) };
+}
+
+function clearAutoRefresh(){
+  if (currentAutoTimer){ clearInterval(currentAutoTimer); currentAutoTimer = null; }
+}
+
+function router(){
+  clearAutoRefresh();
+  const { page, params } = parseHash();
+  const route = ROUTES[page] || ROUTES['home'];
+  $$('#main-nav a').forEach(a=>a.classList.toggle('active', a.dataset.page === route.nav));
+  const app = $('#app'); if (!app) return;
+  app.innerHTML = '<div class="loading">'+t('common.loading')+'</div>';
+  const renderFn = window['page_'+route.page];
+  if (typeof renderFn === 'function'){
+    Promise.resolve().then(()=>renderFn(params)).catch(err=>{
+      console.error(err);
+      app.innerHTML = '<div class="error">'+escapeHtml(err?.message||t('common.error'))+
+        '<button class="btn-primary btn-sm" onclick="router()">'+t('common.retry')+'</button></div>';
+    });
+  } else {
+    app.innerHTML = '<div class="error">'+t('common.notFound')+'</div>';
+  }
+  currentPage = route.page;
+  const st = state.settings;
+  if (st.autoRefresh && ['home','coins','trends'].includes(route.page)){
+    currentAutoTimer = setInterval(()=>{
+      if (['home','coins','trends'].includes(currentPage)){
+        memCache.clear();
+        router();
+      }
+    }, st.autoRefresh * 1000);
+  }
+}
+
+/* ---------- Обновление шапки ---------- */
+function updateHeader(){
+  const tb = $('#theme-btn');
+  if (tb){
+    tb.textContent = state.settings.theme==='dark' ? '🌙' : '☀️';
+    tb.onclick = ()=>{
+      state.settings.theme = state.settings.theme==='dark' ? 'light' : 'dark';
+      saveSettings(); updateHeader();
+    };
+  }
+  const ab = $('#auth-buttons'); if (!ab) return;
+  if (isLoggedIn()){
+    const u = currentUser();
+    ab.innerHTML = '<a href="#/profile" class="auth-btn ghost">'+escapeHtml(u?.nickname||'me')+'</a>'+
+                   '<button class="auth-btn ghost" id="logout-btn">'+t('auth.logout')+'</button>';
+    $('#logout-btn')?.addEventListener('click', authLogout);
+  } else {
+    ab.innerHTML = '<button class="auth-btn" id="login-btn">'+t('auth.login')+'</button>';
+    $('#login-btn')?.addEventListener('click', ()=>openAuthModal('login'));
+  }
+}
+
+/* ---------- Модалка авторизации ---------- */
+function openAuthModal(mode){
+  const isLogin = mode==='login';
+  openModal(
+    '<div class="auth-form">'+
+    '<h2>'+t(isLogin?'auth.login_title':'auth.register_title')+'</h2>'+
+    '<p class="sub">'+t('home.sub')+'</p>'+
+    (isLogin?'':'<div class="form-group"><label>'+t('auth.nickname')+'</label><input class="input" id="a-nick" placeholder="Satoshi"></div>')+
+    '<div class="form-group"><label>'+t('auth.email')+'</label><input class="input" id="a-email" type="email" placeholder="you@example.com"></div>'+
+    '<div class="form-group"><label>'+t('auth.password')+'</label><input class="input" id="a-pass" type="password"></div>'+
+    (isLogin?'':'<div class="form-group"><label>'+t('auth.password2')+'</label><input class="input" id="a-pass2" type="password"></div>')+
+    '<div id="auth-err" class="error" style="display:none;margin-bottom:10px"></div>'+
+    '<button class="btn-primary" id="auth-submit">'+t(isLogin?'auth.login':'auth.register')+'</button>'+
+    '<div class="auth-alt">'+(isLogin?t('auth.no_acc'):t('auth.have_acc'))+' <a id="auth-switch">'+t(isLogin?'auth.register':'auth.login')+'</a></div>'+
+    '</div>'
+  );
+  $('#auth-switch').addEventListener('click', ()=>openAuthModal(isLogin?'register':'login'));
+  $('#auth-submit').addEventListener('click', async ()=>{
+    const errEl = $('#auth-err'); errEl.style.display = 'none';
+    const email = $('#a-email').value, pass = $('#a-pass').value;
+    try {
+      if (isLogin){ await authLogin(email, pass); toast(t('auth.login'), 'success'); }
+      else { await authRegister(email, $('#a-nick').value, pass, $('#a-pass2').value); toast(t('auth.register'), 'success'); }
+      closeModal(); updateHeader(); router();
+    } catch(e){ errEl.textContent = e.message; errEl.style.display = 'block'; }
+  });
+}
+
+/* ===== PART 3: pages, charts, news, sparklines, exchange chart, init ===== */
+/* ==========================================================================
+   ЧАСТЬ 3: страницы, графики, новости, sparklines, init
+   Задачи: 1 (новости), 2 (debounce), 3 (try/catch + fallback),
+           4 (sparkline + график обменника), 5 (экранирование)
+   ========================================================================== */
+
+/* ---------- Доп. константы ---------- */
+const FRANKFURTER = 'https://api.frankfurter.dev/v1';
+const NEWS_SOURCES = [
+  { id:'coindesk',      name:'CoinDesk',         url:'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+  { id:'cointelegraph', name:'Cointelegraph',    url:'https://cointelegraph.com/rss' },
+  { id:'decrypt',       name:'Decrypt',          url:'https://decrypt.co/feed' },
+  { id:'forklog',       name:'Forklog',          url:'https://forklog.com/feed' }
+];
+const NEWS_CACHE_TTL = 15 * 60 * 1000;
+let currencyRates = { usd:1 };
+
+/* ---------- Цена в выбранной валюте ---------- */
+function dispPrice(n){
+  n = num(n); if (n==null) return '—';
+  const cur = state.settings.currency || 'usd';
+  const rate = currencyRates[cur] || 1;
+  return fmtPrice(n * rate, cur);
+}
+
+/* ---------- Sparkline SVG ---------- */
+function renderSparkline(container, prices, w, h){
+  if (!container || !prices || prices.length < 2) return;
+  w = w || 88; h = h || 26;
+  const min = Math.min(...prices), max = Math.max(...prices), range = max-min||1;
+  const pad = 2, step = (w-pad*2)/(prices.length-1);
+  const pts = prices.map((v,i)=>{
+    const x = pad + i*step;
+    const y = pad + (h-pad*2)*(1-(v-min)/range);
+    return x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  const color = prices[prices.length-1] >= prices[0] ? '#22c55e' : '#ef4444';
+  container.innerHTML = '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+
+/* ---------- График цены ---------- */
+function renderPriceChart(container, prices, times, opts){
+  opts = opts || {};
+  if (!container || !prices || prices.length < 2) return;
+  const rect = container.getBoundingClientRect();
+  const W = Math.max(Math.round(rect.width), 280);
+  const H = opts.height || 340;
+  const padL = 10, padR = 10, padT = 20, padB = 30;
+  const cW = W-padL-padR, cH = H-padT-padB;
+  const min = Math.min(...prices), max = Math.max(...prices), range = max-min||1;
+  const stepX = cW/(prices.length-1);
+  const xOf = i => padL + i*stepX;
+  const yOf = v => padT + cH*(1-(v-min)/range);
+  let d = '';
+  for (let i=0;i<prices.length;i++) d += (i?'L':'M')+xOf(i).toFixed(1)+' '+yOf(prices[i]).toFixed(1)+' ';
+  const areaD = d + 'L '+xOf(prices.length-1).toFixed(1)+' '+(padT+cH).toFixed(1)+' L '+xOf(0).toFixed(1)+' '+(padT+cH).toFixed(1)+' Z';
+  const up = prices[prices.length-1] >= prices[0];
+  const color = up ? '#22c55e' : '#ef4444';
+  let yL = '';
+  for (let i=0;i<=4;i++){
+    const v = min + (max-min)*i/4, y = yOf(v);
+    yL += '<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR).toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--border)" stroke-width="1"/>';
+    yL += '<text x="'+(W-padR).toFixed(1)+'" y="'+(y-4).toFixed(1)+'" text-anchor="end" fill="var(--dim)" font-size="10">'+dispPrice(v)+'</text>';
+  }
+  let xL = '';
+  const xc = Math.min(5, prices.length);
+  for (let i=0;i<xc;i++){
+    const idx = Math.round(i*(prices.length-1)/Math.max(1,xc-1));
+    const x = xOf(idx);
+    const dt = new Date(times[idx]);
+    const lbl = opts.fmtDate ? opts.fmtDate(dt) : dt.toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
+    xL += '<text x="'+x.toFixed(1)+'" y="'+(H-8).toFixed(1)+'" text-anchor="middle" fill="var(--dim)" font-size="10">'+lbl+'</text>';
+  }
+  container.innerHTML =
+    '<svg class="price-svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid meet">'+
+    '<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity="0.3"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+
+    yL +
+    '<path d="'+areaD+'" fill="url(#cg)"/>'+
+    '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+
+    xL +
+    '<line class="crosshair" x1="0" y1="'+padT+'" x2="0" y2="'+(padT+cH)+'" stroke="var(--dim)" stroke-dasharray="3 3" opacity="0"/>'+
+    '<circle class="dot" r="4" fill="'+color+'" stroke="var(--bg)" stroke-width="2" opacity="0"/>'+
+    '<rect class="hit" x="'+padL+'" y="'+padT+'" width="'+cW+'" height="'+cH+'" fill="transparent"/>'+
+    '</svg>'+
+    '<div class="chart-tooltip" hidden><div class="tt-price"></div><div class="tt-date"></div></div>';
+  const svg = container.querySelector('svg.price-svg');
+  const ch = svg.querySelector('.crosshair');
+  const dot = svg.querySelector('.dot');
+  const tip = container.querySelector('.chart-tooltip');
+  const ttP = tip.querySelector('.tt-price');
+  const ttD = tip.querySelector('.tt-date');
+  function move(cx){
+    const sr = svg.getBoundingClientRect();
+    const x = cx - sr.left;
+    const scale = W/sr.width;
+    const vx = x*scale;
+    let idx = Math.round((vx-padL)/stepX);
+    idx = Math.max(0, Math.min(prices.length-1, idx));
+    const px = xOf(idx), py = yOf(prices[idx]);
+    ch.setAttribute('x1', px); ch.setAttribute('x2', px); ch.setAttribute('opacity','0.7');
+    dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('opacity','1');
+    ttP.textContent = dispPrice(prices[idx]);
+    ttD.textContent = fmtDateTime(times[idx]);
+    tip.hidden = false;
+    const cr = container.getBoundingClientRect();
+    let lx = px/scale + 12;
+    if (lx > cr.width-160) lx = px/scale - 160;
+    if (lx < 4) lx = 4;
+    tip.style.left = lx+'px'; tip.style.top = '14px';
+  }
+  function leave(){ ch.setAttribute('opacity','0'); dot.setAttribute('opacity','0'); tip.hidden = true; }
+  svg.addEventListener('mousemove', e=>move(e.clientX));
+  svg.addEventListener('mouseleave', leave);
+  svg.addEventListener('touchstart', e=>{ if (e.touches[0]) move(e.touches[0].clientX); }, {passive:true});
+  svg.addEventListener('touchmove', e=>{ if (e.touches[0]) move(e.touches[0].clientX); }, {passive:true});
+  svg.addEventListener('touchend', leave);
+}
+
+/* ---------- Doughnut ---------- */
+function renderDoughnut(container, segments){
+  if (!container || !segments || !segments.length) return;
+  const total = segments.reduce((s,x)=>s+x.value, 0) || 1;
+  const cx=90, cy=90, R=70, r=44;
+  let angle = -Math.PI/2;
+  const colors = ['#7c3aed','#22d3ee','#22c55e','#f97316','#ef4444','#3b82f6','#ec4899','#eab308'];
+  const paths = segments.map((s,i)=>{
+    const frac = s.value/total;
+    const a2 = angle + frac*2*Math.PI;
+    const x1 = cx + R*Math.cos(angle), y1 = cy + R*Math.sin(angle);
+    const x2 = cx + R*Math.cos(a2), y2 = cy + R*Math.sin(a2);
+    const xi1 = cx + r*Math.cos(angle), yi1 = cy + r*Math.sin(angle);
+    const xi2 = cx + r*Math.cos(a2), yi2 = cy + r*Math.sin(a2);
+    const large = frac > 0.5 ? 1 : 0;
+    const path = 'M '+x1.toFixed(1)+' '+y1.toFixed(1)+' A '+R+' '+R+' 0 '+large+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' L '+xi2.toFixed(1)+' '+yi2.toFixed(1)+' A '+r+' '+r+' 0 '+large+' 0 '+xi1.toFixed(1)+' '+yi1.toFixed(1)+' Z';
+    angle = a2;
+    return '<path d="'+path+'" fill="'+colors[i%colors.length]+'"/>';
+  }).join('');
+  const legend = segments.map((s,i)=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:4px"><span style="width:10px;height:10px;border-radius:2px;background:'+colors[i%colors.length]+'"></span><span style="font-weight:600">'+escapeHtml(s.label)+'</span><span style="margin-left:auto;color:var(--dim)">'+(s.value/total*100).toFixed(1)+'%</span></div>').join('');
+  container.innerHTML = '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 180 180" width="180" height="180">'+paths+'</svg><div style="flex:1;min-width:160px">'+legend+'</div></div>';
+}
+
+/* ---------- Карточка монеты ---------- */
+function coinRowHtml(c){
+  const chg = c.price_change_percentage_24h, has = chg!=null && !isNaN(chg);
+  const cls = !has?'':(chg>=0?'up':'down');
+  return '<a class="coin-row" href="#/coin/'+encodeURIComponent(c.id)+'">'+
+    '<div class="coin-info"><div class="coin-icon">'+(c.image?'<img src="'+escapeHtml(c.image)+'" alt="" loading="lazy">':'')+'</div>'+
+    '<div style="min-width:0"><div class="coin-name">'+escapeHtml(c.name)+'</div><div class="coin-symbol">'+escapeHtml((c.symbol||'').toUpperCase())+'</div></div></div>'+
+    '<div class="coin-price mono">'+dispPrice(c.current_price)+'</div>'+
+    '<div class="coin-change mono '+cls+'">'+(has?fmtPct(chg):'—')+'</div>'+
+    '<div class="coin-spark mono">'+fmtBig(c.market_cap)+'</div></a>';
+}
+
+function coinCardHtml(c){
+  const chg = c.price_change_percentage_24h, has = chg!=null && !isNaN(chg);
+  const cls = !has?'':(chg>=0?'up':'down');
+  const spark = c.sparkline_in_7d?.price || [];
+  const id = 'spark_'+c.id.replace(/[^a-z0-9]/gi,'_')+'_'+Math.random().toString(36).slice(2,6);
+  setTimeout(()=>{ const el = document.getElementById(id); if (el) renderSparkline(el, spark, 220, 40); }, 30);
+  return '<a class="coin-card" href="#/coin/'+encodeURIComponent(c.id)+'">'+
+    '<div class="coin-card-head"><div class="coin-icon">'+(c.image?'<img src="'+escapeHtml(c.image)+'" alt="">':'')+'</div>'+
+    '<div><div style="font-weight:700;font-size:13px">'+escapeHtml(c.name)+'</div><div class="coin-symbol">'+escapeHtml((c.symbol||'').toUpperCase())+'</div></div></div>'+
+    '<div class="coin-card-price mono">'+dispPrice(c.current_price)+'</div>'+
+    '<div class="coin-card-change '+cls+'">'+(has?fmtPct(chg):'—')+'</div>'+
+    '<div class="coin-card-spark" id="'+id+'"></div></a>';
+}
+
+/* ========== ГЛАВНАЯ ========== */
+async function page_home(){
+  const app = $('#app');
+  try {
+    const [global, markets] = await Promise.all([
+      cgFetch('/global').catch(()=>null),
+      cgFetch('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=30&page=1&sparkline=true&price_change_percentage=24h').catch(()=>[])
+    ]);
+    const stale = isStale('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=30&page=1&sparkline=true&price_change_percentage=24h');
+    const gd = (global && global.data) || {};
+    const totalCap = gd.total_market_cap?.usd;
+    const vol = gd.total_volume?.usd;
+    const btcDom = gd.market_cap_percentage?.btc;
+    const coinsCount = gd.active_cryptocurrencies;
+    const coins = (markets||[]).slice();
+    const gainers = coins.filter(c=>c.price_change_percentage_24h>0).sort((a,b)=>b.price_change_percentage_24h-a.price_change_percentage_24h).slice(0,6);
+    const losers = coins.filter(c=>c.price_change_percentage_24h<0).sort((a,b)=>a.price_change_percentage_24h-b.price_change_percentage_24h).slice(0,6);
+    const top10 = coins.slice(0,10);
+
+    app.innerHTML =
+      (stale?'<div class="stale-banner">⚠ Данные могут быть устаревшими — не удалось обновить с сервера.<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>':'')+
+      '<div class="page-head"><h1>'+t('home.title')+'</h1><p>'+t('home.sub')+'</p></div>'+
+      '<div class="banner"><h2>'+t('home.market_cap')+'</h2><div class="stats">'+
+        '<div class="stat"><div class="stat-label">'+t('home.market_cap')+'</div><div class="stat-value mono">'+fmtBig(totalCap)+'</div></div>'+
+        '<div class="stat"><div class="stat-label">'+t('home.volume_24h')+'</div><div class="stat-value mono">'+fmtBig(vol)+'</div></div>'+
+        '<div class="stat"><div class="stat-label">'+t('home.btc_dom')+'</div><div class="stat-value mono">'+(btcDom!=null?btcDom.toFixed(1)+'%':'—')+'</div></div>'+
+        '<div class="stat"><div class="stat-label">'+t('home.coins_count')+'</div><div class="stat-value mono">'+(coinsCount!=null?coinsCount.toLocaleString():'—')+'</div></div>'+
+      '</div></div>'+
+      '<div class="toolbar"><input class="input" id="home-search" placeholder="'+t('home.search')+'" autocomplete="off"></div><div id="home-search-res"></div>'+
+      (gainers.length?'<h3 class="section-title">'+t('home.gainers')+'</h3><div class="movers-grid">'+gainers.map(coinCardHtml).join('')+'</div>':'')+
+      (losers.length?'<h3 class="section-title">'+t('home.losers')+'</h3><div class="movers-grid">'+losers.map(coinCardHtml).join('')+'</div>':'')+
+      '<h3 class="section-title">'+t('home.top10')+'</h3><div class="coins-list">'+top10.map(coinRowHtml).join('')+'</div>';
+
+    // Поиск с автокомплитом (debounce 150мс — задача 2)
+    const inp = $('#home-search'), res = $('#home-search-res');
+    if (inp && res){
+      const doSearch = debounce(()=>{
+        const q = inp.value.trim().toLowerCase();
+        if (!q){ res.innerHTML = ''; return; }
+        try {
+          const found = coins.filter(c=>c.name.toLowerCase().includes(q)||(c.symbol||'').toLowerCase().includes(q)).slice(0,5);
+          res.innerHTML = found.length
+            ? '<div style="position:absolute;z-index:10;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:8px;min-width:280px;box-shadow:var(--shadow)">'+found.map(c=>'<a href="#/coin/'+encodeURIComponent(c.id)+'" style="display:flex;gap:8px;padding:6px;border-radius:6px"><img src="'+escapeHtml(c.image)+'" style="width:20px;height:20px"><span>'+escapeHtml(c.name)+'</span><span style="color:var(--dim);margin-left:auto">'+dispPrice(c.current_price)+'</span></a>').join('')+'</div>'
+            : '';
+        } catch(e){ res.innerHTML = ''; }
+      }, 150);
+      inp.addEventListener('input', doSearch);
+    }
+  } catch(e){
+    app.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== КАТАЛОГ МОНЕТ — ЗАДАЧА 4 (sparkline) ========== */
+let coinsState = { list:[], sort:'market_cap_rank', dir:1, q:'', filter:'all' };
+async function page_coins(){
+  const app = $('#app');
+  const pageSize = state.settings.pageSize || 25;
+  const hideLow = state.settings.hideLowCap || 0;
+  app.innerHTML =
+    '<div class="page-head"><h1>'+t('coins.title')+'</h1><p>'+t('coins.sub')+'</p></div>'+
+    '<div class="toolbar"><input class="input" id="c-search" placeholder="'+t('coins.search')+'" value="'+escapeHtml(coinsState.q)+'"><select class="input" id="c-filter" style="flex:0 0 auto;min-width:180px"><option value="all">'+t('common.all')+'</option><option value="grow">'+t('coins.only_grow')+'</option><option value="fall">'+t('coins.only_fall')+'</option></select></div>'+
+    '<div id="c-table"><div class="skeleton" style="margin-bottom:8px"></div><div class="skeleton" style="margin-bottom:8px"></div><div class="skeleton"></div></div>';
+  try {
+    const path = '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page='+Math.max(pageSize,100)+'&page=1&sparkline=true&price_change_percentage=24h,7d';
+    const data = await cgFetch(path);
+    const stale = isStale(path);
+    let list = (Array.isArray(data)?data:[]).filter(c=>!hideLow || (c.market_cap||0) >= hideLow);
+    coinsState.list = list;
+
+    const render = ()=>{
+      try {
+        let f = coinsState.list.slice();
+        if (coinsState.q){ const q = coinsState.q.toLowerCase(); f = f.filter(c=>c.name.toLowerCase().includes(q)||(c.symbol||'').toLowerCase().includes(q)); }
+        if (coinsState.filter==='grow') f = f.filter(c=>c.price_change_percentage_24h>0);
+        if (coinsState.filter==='fall') f = f.filter(c=>c.price_change_percentage_24h<0);
+        f.sort((a,b)=>{
+          const av = a[coinsState.sort], bv = b[coinsState.sort];
+          if (av==null) return 1; if (bv==null) return -1;
+          if (typeof av==='string') return av.localeCompare(bv)*coinsState.dir;
+          return (av-bv)*coinsState.dir;
+        });
+        f = f.slice(0, pageSize);
+
+        const rows = f.map((c,i)=>{
+          try {
+            const ch24 = c.price_change_percentage_24h, ch7 = c.price_change_percentage_7d_in_currency;
+            const spark = c.sparkline_in_7d?.price || [];
+            const spId = 'sp_'+i+'_'+Math.random().toString(36).slice(2,6);
+            return '<tr><td>'+c.market_cap_rank+'</td>'+
+              '<td><div style="display:flex;align-items:center;gap:8px"><img src="'+escapeHtml(c.image)+'" style="width:22px;height:22px" loading="lazy"><span style="font-weight:600">'+escapeHtml(c.name)+'</span><span style="color:var(--dim);text-transform:uppercase;font-size:11px">'+escapeHtml((c.symbol||'').toUpperCase())+'</span></div></td>'+
+              '<td class="mono">'+dispPrice(c.current_price)+'</td>'+
+              '<td class="mono '+(ch24>=0?'up':'down')+'">'+fmtPct(ch24)+'</td>'+
+              '<td class="mono '+(ch7>=0?'up':'down')+'">'+fmtPct(ch7)+'</td>'+
+              '<td class="mono">'+fmtBig(c.total_volume)+'</td>'+
+              '<td class="mono">'+fmtBig(c.market_cap)+'</td>'+
+              '<td class="spark-cell" data-spark="'+spId+'"></td>'+
+              '<td><a href="#/coin/'+encodeURIComponent(c.id)+'" class="btn-primary btn-sm" style="padding:5px 10px;font-size:11px">'+t('coins.open')+'</a></td></tr>';
+          } catch(err){ return '<tr><td colspan="9" class="empty">error</td></tr>'; }
+        }).join('');
+
+        const tbl = '<div class="table-wrap"><table class="tbl"><thead><tr>'+
+          '<th data-sort="market_cap_rank">'+t('coins.rank')+'</th>'+
+          '<th data-sort="name">'+t('coins.name')+'</th>'+
+          '<th data-sort="current_price">'+t('coins.price')+'</th>'+
+          '<th data-sort="price_change_percentage_24h">'+t('coins.change_24h')+'</th>'+
+          '<th data-sort="price_change_percentage_7d_in_currency">'+t('coins.change_7d')+'</th>'+
+          '<th data-sort="total_volume">'+t('coins.volume')+'</th>'+
+          '<th data-sort="market_cap">'+t('coins.market_cap')+'</th>'+
+          '<th class="no-sort">'+t('coins.chart7d')+'</th>'+
+          '<th class="no-sort"></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+
+        const root = $('#c-table');
+        root.innerHTML = (stale?'<div class="stale-banner">⚠ Данные могут быть устаревшими.<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>':'')+(f.length?tbl:'<div class="empty">'+t('common.empty')+'</div>');
+
+        // Рисуем спарклайны
+        f.forEach((c,i)=>{
+          try {
+            const ch24 = c.price_change_percentage_24h;
+            const id = 'sp_'+i+'_'+c.id.replace(/[^a-z0-9]/gi,'_');
+            const cell = root.querySelector('[data-spark="'+id+'"]');
+            if (cell && c.sparkline_in_7d?.price){
+              renderSparkline(cell, c.sparkline_in_7d.price, 88, 26);
+            }
+          } catch(e){}
+        });
+
+        $$('#c-table th[data-sort]').forEach(th=>{
+          th.onclick = ()=>{
+            const key = th.dataset.sort;
+            if (coinsState.sort===key) coinsState.dir *= -1;
+            else { coinsState.sort = key; coinsState.dir = -1; }
+            render();
+          };
+        });
+      } catch(e){
+        console.error(e);
+        const root = $('#c-table');
+        if (root) root.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+      }
+    };
+
+    render();
+    // debounce поиска 150мс — задача 2
+    const debouncedRender = debounce(render, 150);
+    $('#c-search').oninput = e=>{ coinsState.q = e.target.value; debouncedRender(); };
+    $('#c-filter').onchange = e=>{ coinsState.filter = e.target.value; render(); };
+  } catch(e){
+    $('#c-table').innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== СТРАНИЦА МОНЕТЫ ========== */
+async function page_coin(params){
+  const app = $('#app');
+  const id = params[0];
+  if (!id){ app.innerHTML = '<div class="error">'+t('common.notFound')+'</div>'; return; }
+  app.innerHTML = '<div class="loading">'+t('common.loading')+'</div>';
+  try {
+    const data = await cgFetch('/coins/'+encodeURIComponent(id)+'?localization=false&tickers=false&community_data=false&developer_data=false');
+    const md = data.market_data || {};
+    const cur = 'usd';
+    const price = md.current_price?.[cur];
+    const chg24 = md.price_change_percentage_24h;
+    const desc = (data.description?.en || data.description?.ru || '').replace(/<[^>]+>/g,'').slice(0,500);
+    const ath = md.ath?.[cur], athPct = md.ath_change_percentage?.[cur];
+    const atl = md.atl?.[cur];
+    const supply = md.circulating_supply;
+    const isFav = (currentUser()?.favorites || []).includes(id);
+
+    app.innerHTML =
+      '<a class="back-link" href="#/coins">← '+t('common.back')+'</a>'+
+      '<div class="coin-header">'+
+        '<div class="coin-icon-lg">'+(data.image?.large?'<img src="'+escapeHtml(data.image.large)+'" alt="">':'')+'</div>'+
+        '<div><h1>'+escapeHtml(data.name)+'<span class="sym">'+escapeHtml((data.symbol||'').toUpperCase())+'</span></h1>'+
+        '<div class="coin-price-lg mono">'+dispPrice(price)+'<span class="change '+(chg24>=0?'up':'down')+'">'+fmtPct(chg24)+'</span></div></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="period-switch" id="tf-switch">'+
+          '<button data-tf="1h">'+t('coin.timeframes.h1')+'</button>'+
+          '<button data-tf="24h" class="active">'+t('coin.timeframes.h24')+'</button>'+
+          '<button data-tf="7d">'+t('coin.timeframes.d7')+'</button>'+
+          '<button data-tf="30d">'+t('coin.timeframes.d30')+'</button>'+
+          '<button data-tf="90d">'+t('coin.timeframes.d90')+'</button>'+
+          '<button data-tf="1y">'+t('coin.timeframes.y1')+'</button>'+
+          '<button data-tf="max">'+t('coin.timeframes.max')+'</button>'+
+        '</div>'+
+        '<div class="chart-wrap" id="chart-wrap"><div class="loading">'+t('common.loading')+'</div></div>'+
+      '</div>'+
+      '<div class="stats-grid">'+
+        '<div class="stat-card"><div class="stat-label">'+t('home.market_cap')+'</div><div class="stat-value mono">'+fmtBig(md.market_cap?.[cur])+'</div></div>'+
+        '<div class="stat-card"><div class="stat-label">'+t('home.volume_24h')+'</div><div class="stat-value mono">'+fmtBig(md.total_volume?.[cur])+'</div></div>'+
+        '<div class="stat-card"><div class="stat-label">'+t('coin.ath')+'</div><div class="stat-value mono">'+dispPrice(ath)+'</div></div>'+
+        '<div class="stat-card"><div class="stat-label">'+t('coin.ath_change')+'</div><div class="stat-value mono down">'+fmtPct(athPct)+'</div></div>'+
+        '<div class="stat-card"><div class="stat-label">'+t('coin.ath_low')+'</div><div class="stat-value mono">'+dispPrice(atl)+'</div></div>'+
+        '<div class="stat-card"><div class="stat-label">'+t('coin.supply')+'</div><div class="stat-value mono">'+fmtBig(supply)+'</div></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<h3 style="margin:0 0 12px;font-size:15px;font-weight:700">'+t('coin.convert')+'</h3>'+
+        '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
+          '<input class="input" id="conv-amt" type="number" value="1" step="any" style="flex:1;min-width:120px">'+
+          '<select class="input" id="conv-cur" style="flex:0 0 auto;min-width:120px">'+
+            ['usd','eur','rub','gbp','jpy','btc'].map(c=>'<option value="'+c+'">'+c.toUpperCase()+'</option>').join('')+
+          '</select>'+
+          '<div id="conv-out" class="mono" style="font-size:20px;font-weight:800;min-width:140px;text-align:right">—</div>'+
+        '</div>'+
+      '</div>'+
+      (desc?'<div class="card"><h3 style="margin:0 0 10px;font-size:15px;font-weight:700">'+t('coin.description')+'</h3><p style="color:var(--dim);font-size:13.5px;line-height:1.6;margin:0">'+escapeHtml(desc)+'…</p></div>':'')+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+        '<button class="btn-primary" id="fav-btn">'+(isFav?'★ '+t('coin.remove_fav'):'☆ '+t('coin.add_fav'))+'</button>'+
+        '<button class="btn-primary" id="buy-btn">'+t('coin.buy')+'</button>'+
+      '</div>';
+
+    async function loadChart(tf){
+      const daysMap = {'1h':'1','24h':'1','7d':'7','30d':'30','90d':'90','1y':'365','max':'max'};
+      const wrap = $('#chart-wrap');
+      wrap.innerHTML = '<div class="loading">'+t('common.loading')+'</div>';
+      try {
+        const path = '/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=usd&days='+daysMap[tf];
+        const data = await cgFetch(path);
+        const prices = data.prices.map(p=>p[1]);
+        const times = data.prices.map(p=>p[0]);
+        renderPriceChart(wrap, prices, times, {fmtDate: tf==='1h'||tf==='24h' ? (d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})) : undefined});
+      } catch(e){
+        wrap.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="document.querySelector(\'#tf-switch button.active\').click()">'+t('common.retry')+'</button></div>';
+      }
+    }
+    loadChart('24h');
+    $$('#tf-switch button').forEach(btn=>{
+      btn.onclick = ()=>{
+        $$('#tf-switch button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        loadChart(btn.dataset.tf);
+      };
+    });
+
+    const amtEl = $('#conv-amt'), curEl = $('#conv-cur'), outEl = $('#conv-out');
+    function convert(){
+      const amt = parseFloat(amtEl.value) || 0;
+      const c = curEl.value;
+      const p = md.current_price?.[c];
+      outEl.textContent = p!=null ? fmtPrice(amt*p, c) : '—';
+    }
+    amtEl.oninput = convert; curEl.onchange = convert; convert();
+
+    $('#fav-btn').onclick = ()=>{
+      if (!isLoggedIn()){ openAuthModal('login'); return; }
+      const u = currentUser(); if (!u) return;
+      const users = getUsers(); const u2 = users[u.email];
+      u2.favorites = u2.favorites || [];
+      const idx = u2.favorites.indexOf(id);
+      if (idx>=0) u2.favorites.splice(idx,1); else u2.favorites.push(id);
+      setUsers(users); state.user = u2;
+      const isFav2 = u2.favorites.includes(id);
+      $('#fav-btn').textContent = isFav2?'★ '+t('coin.remove_fav'):'☆ '+t('coin.add_fav');
+      toast(isFav2?'⭐':'☆');
+    };
+    $('#buy-btn').onclick = ()=>{
+      if (!isLoggedIn()){ openAuthModal('login'); return; }
+      const to = (data.symbol||'').toLowerCase();
+      location.hash = '#/exchange/usd-'+to;
+    };
+  } catch(e){
+    app.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== ТРЕНДЫ ========== */
+async function page_trends(){
+  const app = $('#app');
+  try {
+    const [tr, markets] = await Promise.all([
+      cgFetch('/search/trending').catch(()=>null),
+      cgFetch('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=24h').catch(()=>[])
+    ]);
+    const coins = (Array.isArray(markets)?markets:[]).filter(c=>c.price_change_percentage_24h!=null);
+    const gainers = [...coins].sort((a,b)=>b.price_change_percentage_24h-a.price_change_percentage_24h).slice(0,8);
+    const losers = [...coins].sort((a,b)=>a.price_change_percentage_24h-b.price_change_percentage_24h).slice(0,8);
+    const volatile = [...coins].sort((a,b)=>Math.abs(b.price_change_percentage_24h)-Math.abs(a.price_change_percentage_24h)).slice(0,8);
+    const topVol = [...coins].sort((a,b)=>(b.total_volume||0)-(a.total_volume||0)).slice(0,8);
+    const topCap = [...coins].sort((a,b)=>(b.market_cap||0)-(a.market_cap||0)).slice(0,8);
+    const trending = tr?.coins?.map(x=>x.item).filter(Boolean) || [];
+
+    app.innerHTML =
+      '<div class="page-head"><h1>'+t('trends.title')+'</h1><p>'+t('trends.sub')+'</p></div>'+
+      (trending.length?'<h3 class="section-title">'+t('trends.trending_search')+'</h3><div class="coins-list">'+trending.slice(0,7).map(x=>'<a class="coin-row" href="#/coin/'+encodeURIComponent(x.id)+'"><div class="coin-info"><div class="coin-icon"><img src="'+escapeHtml(x.thumb)+'" alt=""></div><div><div class="coin-name">'+escapeHtml(x.name)+'</div><div class="coin-symbol">'+escapeHtml((x.symbol||'').toUpperCase())+'</div></div></div><div class="coin-price mono">'+dispPrice(x.data?.price)+'</div><div class="coin-change mono '+(x.data?.price_change_percentage_24h?.usd>=0?'up':'down')+'">'+fmtPct(x.data?.price_change_percentage_24h?.usd)+'</div><div></div></a>').join('')+'</div>':'')+
+      '<h3 class="section-title">'+t('trends.growing')+'</h3><div class="movers-grid">'+gainers.map(coinCardHtml).join('')+'</div>'+
+      '<h3 class="section-title">'+t('trends.falling')+'</h3><div class="movers-grid">'+losers.map(coinCardHtml).join('')+'</div>'+
+      '<h3 class="section-title">'+t('trends.volatile')+'</h3><div class="movers-grid">'+volatile.map(coinCardHtml).join('')+'</div>'+
+      '<h3 class="section-title">'+t('trends.top_volume')+'</h3><div class="movers-grid">'+topVol.map(coinCardHtml).join('')+'</div>'+
+      '<h3 class="section-title">'+t('trends.top_cap')+'</h3><div class="movers-grid">'+topCap.map(coinCardHtml).join('')+'</div>';
+  } catch(e){
+    app.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== АНАЛИЗ ========== */
+const ANALYSIS_COINS = ['bitcoin','ethereum','solana','binancecoin','ripple','cardano','dogecoin','polkadot','chainlink','avalanche-2','tron','litecoin','shiba-inu','the-open-network'];
+function computeVerdict(c){
+  let score = 0;
+  const ch24 = c.price_change_percentage_24h||0;
+  const ch7 = c.price_change_percentage_7d_in_currency||0;
+  const ath = c.ath_change_percentage||0;
+  if (ch24 > 5) score++;
+  if (ch24 < -5) score--;
+  if (ch7 > 10) score++;
+  if (ch7 < -10) score--;
+  if (ath < -50) score++;
+  if (ath > -10) score--;
+  const vol = Math.abs(ch7)/Math.sqrt(7);
+  if (vol > 10) score--;
+  let verdict, cls;
+  if (score >= 3){ verdict=t('analysis.verdict_interesting'); cls='up'; }
+  else if (score >= 1){ verdict=t('analysis.verdict_neutral'); cls='neutral'; }
+  else if (score >= -1){ verdict=t('analysis.verdict_watch'); cls='neutral'; }
+  else { verdict=t('analysis.verdict_careful'); cls='down'; }
+  const parts = [];
+  if (ch24!=null) parts.push(fmtPct(ch24)+' за 24ч');
+  if (ch7!=null) parts.push(fmtPct(ch7)+' за 7д');
+  if (ath!=null) parts.push('от ATH '+fmtPct(ath));
+  return {score, verdict, cls, rationale: parts.join(', ')};
+}
+async function page_analysis(){
+  const app = $('#app');
+  app.innerHTML = '<div class="page-head"><h1>'+t('analysis.title')+'</h1><p>'+t('analysis.sub')+'</p></div><div class="disclaimer">'+t('analysis.disclaimer')+'</div><div id="an-list"><div class="loading">'+t('common.loading')+'</div></div>';
+  try {
+    const path = '/coins/markets?vs_currency=usd&ids='+ANALYSIS_COINS.join(',')+'&order=market_cap_desc&sparkline=false&price_change_percentage=24h,7d';
+    const data = await cgFetch(path);
+    const list = Array.isArray(data)?data:[];
+    const listEl = $('#an-list');
+    listEl.innerHTML = list.map(c=>{
+      const v = computeVerdict(c);
+      return '<div class="card">'+
+        '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'+
+          '<div class="coin-icon-lg" style="width:40px;height:40px;font-size:14px">'+(c.image?'<img src="'+escapeHtml(c.image)+'" alt="">':'')+'</div>'+
+          '<div><div style="font-weight:700;font-size:15px">'+escapeHtml(c.name)+'</div><div class="coin-symbol">'+escapeHtml((c.symbol||'').toUpperCase())+' · '+dispPrice(c.current_price)+'</div></div>'+
+        '</div>'+
+        '<div class="analysis-verdict" style="padding:14px">'+
+          '<div class="label">'+t('analysis.rationale')+'</div>'+
+          '<div class="value '+v.cls+'">'+escapeHtml(v.verdict)+'</div>'+
+          '<div class="analysis-rationale">'+escapeHtml(v.rationale)+'</div>'+
+        '</div>'+
+        '<a href="#/coin/'+encodeURIComponent(c.id)+'" class="btn-primary btn-sm" style="display:inline-block;padding:6px 12px;font-size:12px">'+t('common.more')+' →</a>'+
+      '</div>';
+    }).join('');
+  } catch(e){
+    $('#an-list').innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== НОВОСТИ — ЗАДАЧА 1 ========== */
+function stripHtmlTags(html){
+  const div = document.createElement('div');
+  div.innerHTML = html || '';
+  return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+}
+function newsCacheGet(){
+  try {
+    const raw = localStorage.getItem(STORE.news);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (Date.now() - obj.t > NEWS_CACHE_TTL) return null;
+    return obj.items;
+  } catch(e){ return null; }
+}
+function newsCacheSet(items){
+  try { localStorage.setItem(STORE.news, JSON.stringify({t:Date.now(), items})); } catch(e){}
+}
+async function fetchRSS(source){
+  // Основной путь — rss2json
+  try {
+    const url = 'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(source.url);
+    const res = await withTimeout(fetch(url), 10000);
+    if (!res.ok) throw new Error('HTTP '+res.status);
+    const data = await res.json();
+    if (data && data.status==='ok' && Array.isArray(data.items)){
+      return data.items.map(it=>({
+        title: stripHtmlTags(it.title||''),
+        link: it.link || '',
+        description: it.description || it.content || '',
+        pubDate: it.pubDate || '',
+        source: source.name,
+        sourceId: source.id
+      }));
+    }
+    throw new Error('rss2json failed');
+  } catch(e){
+    // Fallback — DOMParser через allorigins
+    try {
+      const proxy = 'https://api.allorigins.win/raw?url='+encodeURIComponent(source.url);
+      const res = await withTimeout(fetch(proxy), 10000);
+      if (!res.ok) throw new Error('HTTP '+res.status);
+      const xmlText = await res.text();
+      const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+      return [...xml.querySelectorAll('item')].map(it=>({
+        title: stripHtmlTags(it.querySelector('title')?.textContent||''),
+        link: it.querySelector('link')?.textContent||'',
+        description: it.querySelector('description')?.textContent||'',
+        pubDate: it.querySelector('pubDate')?.textContent||'',
+        source: source.name,
+        sourceId: source.id
+      }));
+    } catch(e2){
+      throw e2;
+    }
+  }
+}
+async function loadAllNews(){
+  const cached = newsCacheGet();
+  if (cached && cached.length) return cached;
+  const results = await Promise.allSettled(NEWS_SOURCES.map(s=>fetchRSS(s)));
+  let all = [];
+  results.forEach(r=>{ if (r.status==='fulfilled') all = all.concat(r.value); });
+  // Дедупликация по заголовку
+  const seen = new Set();
+  all = all.filter(n=>{
+    const key = (n.title||'').toLowerCase().trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  // Обрезка описания до 220 символов
+  all = all.map(n=>({
+    ...n,
+    description: stripHtmlTags(n.description||'').slice(0,220)
+  }));
+  // Сортировка по дате (свежие сверху)
+  all.sort((a,b)=>Date.parse(b.pubDate)-Date.parse(a.pubDate));
+  all = all.slice(0,40);
+  if (all.length) newsCacheSet(all);
+  return all;
+}
+
+let newsFilter = 'all';
+async function page_news(){
+  const app = $('#app');
+  app.innerHTML =
+    '<div class="page-head"><h1>'+t('news.title')+'</h1><p>'+t('news.sub')+'</p></div>'+
+    '<div class="chips" id="news-chips"></div>'+
+    '<div id="news-list"><div class="news-list">'+Array(4).fill('<div class="skeleton-card"></div>').join('')+'</div></div>';
+  try {
+    const all = await loadAllNews();
+    if (!all.length) throw new Error('no news');
+    // Строим чипы
+    const chipsEl = $('#news-chips');
+    const sourceNames = [...new Set(all.map(n=>n.source))];
+    chipsEl.innerHTML = '<button class="chip '+(newsFilter==='all'?'active':'')+'" data-src="all">'+t('news.all_sources')+'</button>'+
+      sourceNames.map(s=>'<button class="chip '+(newsFilter===s?'active':'')+'" data-src="'+escapeHtml(s)+'">'+escapeHtml(s)+'</button>').join('');
+
+    function renderList(){
+      const filtered = newsFilter==='all' ? all : all.filter(n=>n.source===newsFilter);
+      const listEl = $('#news-list');
+      if (!filtered.length){ listEl.innerHTML = '<div class="empty">'+t('common.empty')+'</div>'; return; }
+      listEl.innerHTML = '<div class="news-list">'+filtered.map(n=>
+        '<div class="news-item">'+
+          '<div class="news-meta"><span class="news-source">'+escapeHtml(n.source)+'</span><span>· '+fmtDate(n.pubDate)+'</span></div>'+
+          '<div class="news-title">'+escapeHtml(n.title)+'</div>'+
+          (n.description?'<div class="news-desc">'+escapeHtml(n.description)+'</div>':'')+
+          '<a class="news-read" href="'+escapeHtml(n.link)+'" target="_blank" rel="noopener noreferrer">'+t('common.read')+'</a>'+
+        '</div>'
+      ).join('')+'</div>';
+    }
+    renderList();
+
+    chipsEl.querySelectorAll('.chip').forEach(ch=>{
+      ch.onclick = ()=>{
+        newsFilter = ch.dataset.src;
+        chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active', x===ch));
+        renderList();
+      };
+    });
+  } catch(e){
+    const listEl = $('#news-list');
+    if (listEl) listEl.innerHTML = '<div class="error"><div><strong>'+t('news.failed')+'</strong><div style="font-size:12px;margin-top:4px;color:var(--dim)">'+escapeHtml(e.message||t('news.failed_desc'))+'</div></div><button class="btn-primary btn-sm" id="news-retry">'+t('common.retry')+'</button></div>';
+    const rb = $('#news-retry');
+    if (rb) rb.onclick = ()=>{ try{localStorage.removeItem(STORE.news);}catch(e){} page_news(); };
+  }
+}
+
+/* ========== ОБМЕННИК — ЗАДАЧА 4 (график за 7 дней) ========== */
+async function page_exchange(params){
+  const app = $('#app');
+  const fromPair = params[0];
+  let initFrom = 'usd', initTo = 'bitcoin';
+  if (fromPair){ const [a,b] = fromPair.split('-'); if (a) initFrom = a; if (b) initTo = b; }
+
+  app.innerHTML = '<div class="page-head"><h1>'+t('exchange.title')+'</h1><p>'+t('exchange.sub')+'</p></div><div class="loading">'+t('common.loading')+'</div>';
+  try {
+    const data = await cgFetch('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false');
+    const coins = (Array.isArray(data)?data:[]).map(c=>({
+      id:c.id, symbol:(c.symbol||'').toUpperCase(), name:c.name, price:c.current_price, image:c.image, isFiat:false
+    }));
+    const fiats = [
+      {id:'usd', symbol:'USD', name:'US Dollar', price:1, isFiat:true},
+      {id:'eur', symbol:'EUR', name:'Euro', price:1/(currencyRates.eur||0.92), isFiat:true},
+      {id:'rub', symbol:'RUB', name:'Ruble', price:1/(currencyRates.rub||92), isFiat:true},
+      {id:'gbp', symbol:'GBP', name:'Pound', price:1/(currencyRates.gbp||0.79), isFiat:true},
+      {id:'jpy', symbol:'JPY', name:'Yen', price:1/(currencyRates.jpy||150), isFiat:true}
+    ];
+    const all = [...fiats, ...coins];
+    const findById = (id)=>all.find(x=>x.id===id.toLowerCase()) || all.find(x=>x.symbol.toLowerCase()===id.toLowerCase());
+    const fromC = findById(initFrom) || fiats[0];
+    const toC = findById(initTo) || coins[0];
+
+    app.innerHTML =
+      '<div class="page-head"><h1>'+t('exchange.title')+'</h1><p>'+t('exchange.sub')+'</p></div>'+
+      '<div class="card">'+
+        '<div class="exchange-panels">'+
+          '<div class="exchange-panel"><label>'+t('exchange.you_give')+'</label><input id="ex-amt" type="number" value="1" min="0" step="any"><select id="ex-from">'+all.map(x=>'<option value="'+escapeHtml(x.id)+'"'+(x.id===fromC.id?' selected':'')+'>'+escapeHtml(x.symbol)+' — '+escapeHtml(x.name)+'</option>').join('')+'</select></div>'+
+          '<button class="exchange-swap" id="ex-swap">⇄</button>'+
+          '<div class="exchange-panel"><label>'+t('exchange.you_get')+'</label><input id="ex-out" type="number" readonly><select id="ex-to">'+all.map(x=>'<option value="'+escapeHtml(x.id)+'"'+(x.id===toC.id?' selected':'')+'>'+escapeHtml(x.symbol)+' — '+escapeHtml(x.name)+'</option>').join('')+'</select></div>'+
+        '</div>'+
+        '<div class="rate-line" id="ex-rate"></div>'+
+        '<button class="btn-primary" id="ex-go" style="width:100%;padding:13px">'+t('exchange.exchange_btn')+'</button>'+
+      '</div>'+
+      '<div class="quick-pairs">'+
+        [['usd','bitcoin'],['usd','ethereum'],['bitcoin','ethereum'],['usd','rub'],['usd','solana']].map(([a,b])=>{
+          const ca = findById(a), cb = findById(b);
+          if (!ca||!cb) return '';
+          return '<button class="quick-pair" data-from="'+ca.id+'" data-to="'+cb.id+'">'+ca.symbol+' → '+cb.symbol+'</button>';
+        }).join('')+
+      '</div>'+
+      '<div class="card">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">'+
+          '<h3 style="margin:0;font-size:15px;font-weight:700" id="ex-chart-title">'+t('exchange.chart7d')+'</h3>'+
+        '</div>'+
+        '<div class="chart-wrap" id="ex-chart"><div class="loading">'+t('common.loading')+'</div></div>'+
+      '</div>';
+
+    const amtEl = $('#ex-amt'), outEl = $('#ex-out'), fromSel = $('#ex-from'), toSel = $('#ex-to'), rateEl = $('#ex-rate');
+    function findC(id){ return all.find(x=>x.id===id); }
+
+    // Пересчёт
+    function recalc(){
+      const fc = findC(fromSel.value), tc = findC(toSel.value);
+      const amt = parseFloat(amtEl.value)||0;
+      if (!fc||!tc) return;
+      const rate = fc.price / tc.price;
+      outEl.value = (amt * rate).toFixed(6);
+      const fwd = (fc.price/tc.price).toLocaleString('en-US',{maximumFractionDigits:6});
+      const rev = (tc.price/fc.price).toLocaleString('en-US',{maximumFractionDigits:6});
+      rateEl.innerHTML = '1 <strong>'+escapeHtml(fc.symbol)+'</strong> = <strong>'+fwd+'</strong> '+escapeHtml(tc.symbol)+' · 1 <strong>'+escapeHtml(tc.symbol)+'</strong> = <strong>'+rev+'</strong> '+escapeHtml(fc.symbol);
+    }
+
+    // График за 7 дней — задача 4
+    const chartDebounced = debounce(async ()=>{
+      const fc = findC(fromSel.value), tc = findC(toSel.value);
+      if (!fc||!tc) return;
+      const wrap = $('#ex-chart');
+      const titleEl = $('#ex-chart-title');
+      wrap.innerHTML = '<div class="loading">'+t('common.loading')+'</div>';
+      titleEl.textContent = fc.symbol+' → '+tc.symbol+' · '+t('exchange.chart7d');
+      try {
+        // Получаем данные для первой монеты
+        const id1 = fc.isFiat ? 'bitcoin' : fc.id;
+        const d1 = await cgFetch('/coins/'+encodeURIComponent(id1)+'/market_chart?vs_currency=usd&days=7');
+        let prices = d1.prices.map(p=>p[1]);
+        const times = d1.prices.map(p=>p[0]);
+        // Если вторая — крипта: делим на её цену (взятую из тех же точек, синхронизируя по времени)
+        if (!tc.isFiat && fc.id !== tc.id){
+          const d2 = await cgFetch('/coins/'+encodeURIComponent(tc.id)+'/market_chart?vs_currency=usd&days=7');
+          const m2 = new Map();
+          d2.prices.forEach(p=>{ m2.set(Math.floor(p[0]/1000), p[1]); });
+          prices = prices.map((p,i)=>{
+            const ts = Math.floor(times[i]/1000);
+            let closest = null, closestDiff = Infinity;
+            for (const [k,v] of m2){
+              const diff = Math.abs(k-ts);
+              if (diff < closestDiff){ closestDiff = diff; closest = v; }
+            }
+            return closest ? p/closest : p;
+          });
+        } else if (!tc.isFiat){
+          // to === from (одна и та же монета)
+          prices = prices.map(()=>1);
+        }
+        // Если fc — фиат, а tc — крипта: 1/цену крипты * курс фиата
+        if (fc.isFiat && !tc.isFiat){
+          prices = prices.map(p=>fc.price/p);
+        }
+        renderPriceChart(wrap, prices, times, {height:260});
+      } catch(e){
+        wrap.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="document.querySelector(\'#ex-swap\')?.click()">'+t('common.retry')+'</button></div>';
+      }
+    }, 600); // debounce 600мс — задача 4
+
+    amtEl.oninput = recalc;
+    fromSel.onchange = ()=>{ recalc(); chartDebounced(); };
+    toSel.onchange = ()=>{ recalc(); chartDebounced(); };
+    $('#ex-swap').onclick = ()=>{
+      const tmp = fromSel.value; fromSel.value = toSel.value; toSel.value = tmp;
+      recalc(); chartDebounced();
+    };
+    $$('.quick-pair').forEach(b=>{
+      b.onclick = ()=>{ fromSel.value = b.dataset.from; toSel.value = b.dataset.to; recalc(); chartDebounced(); };
+    });
+
+    $('#ex-go').onclick = ()=>{
+      if (!isLoggedIn()){ openAuthModal('login'); return; }
+      const fc = findC(fromSel.value), tc = findC(toSel.value);
+      const amt = parseFloat(amtEl.value)||0;
+      if (!fc||!tc||amt<=0) return;
+      try {
+        const toAmt = amt * (fc.price/tc.price);
+        walletOp('withdraw', fc.symbol, amt, fc.price);
+        walletOp('deposit', tc.symbol, toAmt, tc.price);
+        toast(t('exchange.exchange_done'), 'success');
+      } catch(e){ toast(e.message||t('exchange.insufficient'), 'error'); }
+    };
+    recalc();
+    chartDebounced();
+  } catch(e){
+    app.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== КОШЕЛЁК ========== */
+async function page_wallet(){
+  const app = $('#app');
+  if (!isLoggedIn()){
+    app.innerHTML = '<div class="page-head"><h1>'+t('wallet.title')+'</h1><p>'+t('auth.need_login_desc')+'</p></div><div class="card" style="text-align:center;padding:40px 20px"><h2 style="margin:0 0 12px">'+t('auth.need_login')+'</h2><p style="color:var(--dim);margin:0 0 20px">'+t('auth.need_login_desc')+'</p><button class="btn-primary" id="wl-login">'+t('auth.login')+'</button></div>';
+    $('#wl-login').onclick = ()=>openAuthModal('login');
+    return;
+  }
+  const user = currentUser();
+  if (!user) return;
+  if (!getWallet(user.email)) createWallet(user.email);
+  app.innerHTML = '<div class="page-head"><h1>'+t('wallet.title')+'</h1><p>'+t('wallet.sub')+'</p></div><div class="loading">'+t('common.loading')+'</div>';
+  try {
+    const ids = ['bitcoin','ethereum','tether'];
+    const markets = await cgFetch('/coins/markets?vs_currency=usd&ids='+ids.join(',')+'&sparkline=false&price_change_percentage=24h');
+    const prices = { usd:1 };
+    (markets||[]).forEach(c=>{ prices[c.symbol.toLowerCase()] = c.current_price; });
+    const wallet = getWallet(user.email);
+    const hideZero = state.settings.hideZero;
+    let total = 0;
+    const positions = [];
+    Object.entries(wallet.balances).forEach(([sym, amt])=>{
+      if (hideZero && amt === 0) return;
+      const price = prices[sym] || 0;
+      const val = amt * price;
+      total += val;
+      positions.push({sym, amt, price, val});
+    });
+    const segments = positions.filter(p=>p.val>0).map(p=>({label:p.sym.toUpperCase(), value:p.val}));
+
+    app.innerHTML =
+      '<div class="page-head"><h1>'+t('wallet.title')+'</h1><p>'+t('wallet.sub')+'</p></div>'+
+      '<div class="wallet-summary">'+
+        '<div class="card"><div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px">'+t('wallet.total')+'</div>'+
+        '<div style="font-size:32px;font-weight:800" class="mono">'+dispPrice(total)+'</div></div>'+
+        '<div class="doughnut-wrap" id="wallet-doughnut"></div>'+
+      '</div>'+
+      '<div class="card"><h3 style="margin:0 0 12px;font-size:15px;font-weight:700">'+t('wallet.portfolio')+'</h3>'+
+      '<div class="table-wrap"><table class="tbl"><thead><tr><th class="no-sort">'+t('coins.name')+'</th><th class="no-sort">'+t('wallet.amount')+'</th><th class="no-sort">'+t('coins.price')+'</th><th class="no-sort">'+t('wallet.total')+'</th></tr></thead><tbody>'+
+      positions.map(p=>'<tr><td><strong>'+escapeHtml(p.sym.toUpperCase())+'</strong></td><td class="mono">'+p.amt.toFixed(6)+'</td><td class="mono">'+dispPrice(p.price)+'</td><td class="mono">'+dispPrice(p.val)+'</td></tr>').join('')+
+      '</tbody></table></div></div>'+
+      '<div class="card"><h3 style="margin:0 0 12px;font-size:15px;font-weight:700">'+t('wallet.transactions')+'</h3>'+
+      (wallet.txs.length
+        ? '<div class="table-wrap"><table class="tbl"><thead><tr><th class="no-sort">'+t('common.all')+'</th><th class="no-sort">'+t('coins.name')+'</th><th class="no-sort">'+t('wallet.amount')+'</th><th class="no-sort">'+t('coins.price')+'</th><th class="no-sort">'+t('news.source')+'</th></tr></thead><tbody>'+
+          wallet.txs.slice(0,20).map(tx=>'<tr><td>'+t('wallet.type_'+tx.type)+'</td><td><strong>'+escapeHtml(tx.symbol)+'</strong></td><td class="mono">'+(tx.amount).toFixed(6)+'</td><td class="mono">'+dispPrice(tx.price)+'</td><td class="mono">'+fmtDateTime(tx.at)+'</td></tr>').join('')+
+          '</tbody></table></div>'
+        : '<div class="empty">'+t('wallet.no_txs')+'</div>')+
+      '</div>';
+    const dEl = $('#wallet-doughnut');
+    if (dEl) renderDoughnut(dEl, segments);
+  } catch(e){
+    app.innerHTML = '<div class="error">'+escapeHtml(e.message||t('common.error'))+'<button class="btn-primary btn-sm" onclick="memCache.clear();router()">'+t('common.retry')+'</button></div>';
+  }
+}
+
+/* ========== НАСТРОЙКИ ========== */
+function page_settings(){
+  const app = $('#app');
+  const st = state.settings;
+  app.innerHTML = '<div class="page-head"><h1>'+t('settings.title')+'</h1><p>'+t('settings.sub')+'</p></div>'+
+    '<div class="settings-group"><h3>'+t('settings.theme')+'</h3>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.theme')+'</div><div class="desc">'+t('settings.theme_desc')+'</div></div><div class="toggle" id="tg-theme"><button data-v="dark" class="'+(st.theme==='dark'?'active':'')+'">🌙</button><button data-v="light" class="'+(st.theme==='light'?'active':'')+'">☀️</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.lang')+'</div><div class="desc">'+t('settings.lang_desc')+'</div></div><select class="input" id="sel-lang" style="width:auto">'+['ru','en','es','de','zh'].map(l=>'<option value="'+l+'" '+(st.lang===l?'selected':'')+'>'+l.toUpperCase()+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.currency')+'</div><div class="desc">'+t('settings.currency_desc')+'</div></div><select class="input" id="sel-curr" style="width:auto">'+['usd','eur','rub','gbp','jpy','btc'].map(c=>'<option value="'+c+'" '+(st.currency===c?'selected':'')+'>'+c.toUpperCase()+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.accent')+'</div><div class="desc">'+t('settings.accent_desc')+'</div></div><select class="input" id="sel-accent" style="width:auto">'+Object.keys(ACCENTS).map(a=>'<option value="'+a+'" '+(st.accent===a?'selected':'')+'>'+t('settings.accent_'+a)+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.font_size')+'</div><div class="desc">'+t('settings.font_size_desc')+'</div></div><div class="toggle" id="tg-font"><button data-v="small" class="'+(st.fontSize==='small'?'active':'')+'">'+t('settings.small')+'</button><button data-v="medium" class="'+(st.fontSize==='medium'?'active':'')+'">'+t('settings.medium')+'</button><button data-v="large" class="'+(st.fontSize==='large'?'active':'')+'">'+t('settings.large')+'</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.animations')+'</div><div class="desc">'+t('settings.animations_desc')+'</div></div><div class="toggle" id="tg-anim"><button data-v="1" class="'+(st.animations?'active':'')+'">'+t('common.on')+'</button><button data-v="0" class="'+(st.animations?'':'active')+'">'+t('common.off')+'</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.notifications')+'</div><div class="desc">'+t('settings.notifications_desc')+'</div></div><div class="toggle" id="tg-notif"><button data-v="1" class="'+(st.notifications?'active':'')+'">'+t('common.on')+'</button><button data-v="0" class="'+(st.notifications?'':'active')+'">'+t('common.off')+'</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.auto_refresh')+'</div><div class="desc">'+t('settings.auto_refresh_desc')+'</div></div><select class="input" id="sel-refresh" style="width:auto">'+[['0',t('settings.off_')],['30',t('settings.s30')],['60',t('settings.s60')],['300',t('settings.s300')]].map(([v,l])=>'<option value="'+v+'" '+(String(st.autoRefresh)===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.page_size')+'</div><div class="desc">'+t('settings.page_size_desc')+'</div></div><select class="input" id="sel-page" style="width:auto">'+[25,50,100].map(n=>'<option value="'+n+'" '+(st.pageSize===n?'selected':'')+'>'+n+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.hide_low_cap')+'</div><div class="desc">'+t('settings.hide_low_cap_desc')+'</div></div><select class="input" id="sel-hidecap" style="width:auto">'+[['0',t('settings.no_hide')],['100000000',t('settings.below100m')],['1000000000',t('settings.below1b')]].map(([v,l])=>'<option value="'+v+'" '+(String(st.hideLowCap)===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.compact')+'</div><div class="desc">'+t('settings.compact_desc')+'</div></div><div class="toggle" id="tg-compact"><button data-v="1" class="'+(st.compact?'active':'')+'">'+t('common.on')+'</button><button data-v="0" class="'+(st.compact?'':'active')+'">'+t('common.off')+'</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.time_format')+'</div><div class="desc">'+t('settings.time_format_desc')+'</div></div><div class="toggle" id="tg-tf"><button data-v="12" class="'+(st.timeFormat===12?'active':'')+'">'+t('settings.format_12')+'</button><button data-v="24" class="'+(st.timeFormat===24?'active':'')+'">'+t('settings.format_24')+'</button></div></div>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.hide_zero')+'</div><div class="desc">'+t('settings.hide_zero_desc')+'</div></div><div class="toggle" id="tg-hz"><button data-v="1" class="'+(st.hideZero?'active':'')+'">'+t('common.on')+'</button><button data-v="0" class="'+(st.hideZero?'':'active')+'">'+t('common.off')+'</button></div></div>'+
+    '</div>'+
+    '<div class="settings-group"><h3>'+t('settings.reset')+'</h3>'+
+      '<div class="settings-row"><div><div class="label">'+t('settings.reset')+'</div><div class="desc">'+t('settings.reset_desc')+'</div></div><button class="btn-primary btn-danger" id="btn-reset">'+t('settings.reset')+'</button></div>'+
+    '</div>';
+
+  const bindToggle = (id, handler) => { const el = $('#'+id); if (el) el.onclick = e=>{ const b = e.target.closest('button'); if (b) handler(b.dataset.v); }; };
+  bindToggle('tg-theme', v=>{ st.theme = v; saveSettings(); updateHeader(); page_settings(); });
+  bindToggle('tg-font', v=>{ st.fontSize = v; saveSettings(); page_settings(); });
+  bindToggle('tg-anim', v=>{ st.animations = v==='1'; saveSettings(); page_settings(); });
+  bindToggle('tg-notif', v=>{ st.notifications = v==='1'; saveSettings(); page_settings(); });
+  bindToggle('tg-compact', v=>{ st.compact = v==='1'; saveSettings(); page_settings(); });
+  bindToggle('tg-tf', v=>{ st.timeFormat = parseInt(v,10); saveSettings(); page_settings(); });
+  bindToggle('tg-hz', v=>{ st.hideZero = v==='1'; saveSettings(); page_settings(); });
+
+  $('#sel-lang').onchange = e=>{ st.lang = e.target.value; saveSettings(); page_settings(); updateHeader(); };
+  $('#sel-curr').onchange = e=>{ st.currency = e.target.value; saveSettings(); };
+  $('#sel-accent').onchange = e=>{ st.accent = e.target.value; saveSettings(); };
+  $('#sel-refresh').onchange = e=>{ st.autoRefresh = parseInt(e.target.value,10); saveSettings(); };
+  $('#sel-page').onchange = e=>{ st.pageSize = parseInt(e.target.value,10); saveSettings(); };
+  $('#sel-hidecap').onchange = e=>{ st.hideLowCap = parseInt(e.target.value,10); saveSettings(); };
+
+  $('#btn-reset').onclick = ()=>{
+    if (!confirm(t('settings.reset_confirm'))) return;
+    state.settings = {...DEFAULT_SETTINGS};
+    saveSettings(); updateHeader(); page_settings();
+    toast(t('settings.saved'));
+  };
+}
+
+/* ========== ПРОФИЛЬ ========== */
+function page_profile(){
+  const app = $('#app');
+  if (!isLoggedIn()){
+    app.innerHTML = '<div class="error">'+t('auth.need_login')+'<button class="btn-primary btn-sm" id="pr-login">'+t('auth.login')+'</button></div>';
+    const b = $('#pr-login'); if (b) b.onclick = ()=>openAuthModal('login');
+    return;
+  }
+  const u = currentUser(); if (!u) return;
+  const w = getWallet(u.email);
+  const total = w ? Object.entries(w.balances).reduce((s,[k,v])=>s+v, 0) : 0;
+  app.innerHTML =
+    '<div class="page-head"><h1>'+t('profile.title')+'</h1></div>'+
+    '<div class="card">'+
+      '<div class="profile-header"><div class="avatar">'+escapeHtml(u.avatar||'🦊')+'</div>'+
+      '<div><div style="font-weight:800;font-size:20px">'+escapeHtml(u.nickname)+'</div><div style="color:var(--dim);font-size:13px">'+escapeHtml(u.email)+'</div><div style="color:var(--dim);font-size:12px;margin-top:4px">'+t('profile.member_since')+' '+fmtDate(u.createdAt)+'</div></div></div>'+
+      '<div class="form-group"><label>'+t('profile.choose_avatar')+'</label><div class="avatar-grid" id="av-grid">'+['🦊','🐱','🐶','🐼','🦁','🐯','🐸','🐵','🦄','🐉','🐺','🦉','🐙','🐳','🦋','🌟'].map(a=>'<div class="avatar-opt '+(u.avatar===a?'selected':'')+'" data-a="'+a+'">'+a+'</div>').join('')+'</div></div>'+
+    '</div>'+
+    '<div class="card"><h3 style="margin:0 0 12px;font-size:15px;font-weight:700">'+t('profile.favorites')+'</h3>'+
+      (u.favorites && u.favorites.length ? '<div class="coins-list">'+u.favorites.map(id=>'<a class="coin-row" href="#/coin/'+encodeURIComponent(id)+'"><div class="coin-info"><strong>'+escapeHtml(id)+'</strong></div><div></div><div></div><div></div></a>').join('')+'</div>' : '<div class="empty">'+t('common.empty')+'</div>')+
+    '</div>'+
+    '<div class="card"><h3 style="margin:0 0 12px;font-size:15px;font-weight:700">'+t('wallet.total')+'</h3><p style="color:var(--dim);font-size:13px">'+dispPrice(total)+'</p></div>';
+
+  $$('.avatar-opt').forEach(el=>{
+    el.onclick = ()=>{
+      const users = getUsers();
+      users[u.email].avatar = el.dataset.a;
+      setUsers(users); state.user = users[u.email];
+      page_profile();
+    };
+  });
+}
+
+/* ========== Загрузка курсов валют ========== */
+async function loadCurrencyRates(){
+  try {
+    const res = await withTimeout(fetch(FRANKFURTER+'/latest?base=USD'), 8000);
+    if (res.ok){
+      const d = await res.json();
+      if (d && d.rates) currencyRates = { usd:1, ...d.rates, btc: 0.000015 };
+    }
+  } catch(e){ /* fallback на дефолтные */ }
+}
+
+/* ========== Init ========== */
+async function init(){
+  loadSettings();
+  await loadCurrencyRates();
+  updateHeader();
+  window.addEventListener('hashchange', router);
+  if (!location.hash) location.hash = '#/home';
+  router();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
